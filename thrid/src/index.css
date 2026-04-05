@@ -1,0 +1,63 @@
+* {
+  padding: 0px;
+  margin: 0px;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.section-center {
+  padding: 2rem;
+  border: 2px solid gray;
+  background-color: rgb(173, 172, 172);
+  border-radius: 10px;
+}
+
+.lorem {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.lorem input {
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 100ms ease;
+}
+
+.lorem input:enabled {
+  border: none;
+  outline: none;
+}
+
+.lorem input:hover {
+  transform: scale(1.01);
+}
+
+.lorem button {
+  aspect-ratio: 1;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+
+  transition: all 100ms ease;
+}
+
+.lorem button:hover {
+  transform: scale(1.05);
+}
+
+.lorem button:active {
+  transform: translateY(2px);
+}
+
+.lorem-text {
+  margin-top: 0.2rem;
+  border-radius: 10px;
+  padding: 0.5rem 0rem;
+}
