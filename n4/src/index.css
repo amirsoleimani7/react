@@ -16,14 +16,15 @@ nav {
   align-items: center;
   border: none;
   box-shadow: 0px 5px 10px rgb(226, 226, 226);
+  
 }
-
 
 .container{
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-around ;
+  padding: 1rem;
 }
 
 .logo img {
@@ -31,7 +32,45 @@ nav {
   aspect-ratio: 1;
 }
 
+.nav-toggle {
+  width: 25px;
+  aspect-ratio: 1;
+  border: none;
+  background-color: transparent;
+  display: none;
+}
 
+.list {
+  display: flex;
+  gap: .5rem;
+}
+
+.list li {
+  
+}
+
+.list a {
+  color: black;
+  font-weight: 500;
+}
+
+.socials {
+  display: flex;
+  gap: .5rem;
+}
+
+.socials a{
+  color: black;
+}
+
+
+
+
+@media (max-width : 600px){
+  .nav-toggle {
+    display: inline;
+  }
+}
 
 
 
