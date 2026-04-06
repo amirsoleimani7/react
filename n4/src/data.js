@@ -28,22 +28,23 @@ export const socials = [
   {
     id: 1,
     url: "https://twitter.com",
-    icon: <FaTwitter />,
+    icon: <FaTwitter size={24} />,
   },
   {
     id: 2,
     url: "https://twitter.com",
-    icon: <FaBehance />,
+    icon: <FaBehance size={24}/>,
   },
   {
     id: 3,
     url: "https://twitter.com",
-    icon: <FaFacebook />,
+    icon: <FaFacebook size={24}/>,
   },
   {
     id: 4,
     url: "https://twitter.com",
-    icon: <FaLinkedin />,
+    icon: <FaLinkedin size={24}/>,
   },
 ];
+
 
