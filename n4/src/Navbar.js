@@ -1,19 +1,31 @@
-import React from "react";
+import React, { useState } from "react";
 import logo from "./logo.png";
-import { FaBars, FaTwitter, FaTime } from "react-icons/fa";
+import { FaBars, FaTwitter, FaTimes } from "react-icons/fa";
 import { links, socials } from "./data";
 
 function Navbar() {
+  
+  const [showLinks , setShowLinks] = useState("0px");
+  
+
+  const handleClick = () => {
+    setShowLinks(showLinks === "0px" ? "16rem" : "0px");  
+    console.log(`current show links is : ${showLinks}`);
+  }
+  
   return (
     <nav>
       <div className="container">
         <div className="logo">
-          <button className="nav-toggle">
-            <FaBars />
+          <button onClick={handleClick} className="nav-toggle">
+            {
+              showLinks === "0px" ? <FaBars/> : <FaTimes/>  
+            }
           </button>
+          
           <img src={logo} alt="site's logo" />
         </div>
-        <div className="links">
+        <div className="links" style={{height : showLinks}}>
           <ul className="list">
             {links.map((link, index) => {
               // destructure of the object
