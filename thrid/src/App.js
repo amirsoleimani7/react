@@ -42,7 +42,11 @@ function App() {
           text.map((item, index) => {
             return (
               <div className="contain">
-                <p className="num"> {index + 1} </p> :: <p>{item}</p>
+                <p className="num" key={index}>
+                  {" "}
+                  {index + 1}{" "}
+                </p>{" "}
+                :: <p>{item}</p>
               </div>
             );
           })}
