@@ -1,17 +1,25 @@
-import React, { useState } from "react";
+import React, { useRef, useState ,useEffect} from "react";
 import logo from "./logo.png";
-import { FaBars, FaTwitter, FaTimes } from "react-icons/fa";
+import { FaBars, FaTimes } from "react-icons/fa";
 import { links, socials } from "./data";
 
 function Navbar() {
   
-  const [showLinks , setShowLinks] = useState("0px");
+  const [showLinks , setShowLinks] = useState(false);
+  const LinksContainerRef = useRef(null);
+  const linksRef = useRef(null);
+  
+  
+  // useEffect(()=> {
+    
+  // }, [showLinks])
+
   
 
   const handleClick = () => {
-    setShowLinks(showLinks === "0px" ? "16rem" : "0px");  
-    console.log(`current show links is : ${showLinks}`);
+    setShowLinks(!showLinks);
   }
+  
   
   return (
     <nav>
@@ -19,13 +27,13 @@ function Navbar() {
         <div className="logo">
           <button onClick={handleClick} className="nav-toggle">
             {
-              showLinks === "0px" ? <FaBars/> : <FaTimes/>  
+              showLinks ? <FaTimes/> : <FaBars/>  
             }
           </button>
-          
+           
           <img src={logo} alt="site's logo" />
         </div>
-        <div className="links" style={{height : showLinks}}>
+        <div className={showLinks === true ? "links active" : "links"} ref={LinksContainerRef}>
           <ul className="list">
             {links.map((link, index) => {
               // destructure of the object

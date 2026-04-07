@@ -29,6 +29,7 @@ nav {
   padding: 1rem;
 }
 
+
 .logo img {
   width: 24px;
   aspect-ratio: 1;
@@ -51,6 +52,10 @@ nav {
 .list a {
   color: black;
   font-weight: 500;
+}
+
+.links {
+  height: auto;  
 }
 
 .socials {
@@ -86,6 +91,10 @@ nav {
     background-color: white;
     overflow: hidden;
     transition: all 300ms ease;
+  }
+  
+  .active {
+    height: auto;
   }
 
   .list {
