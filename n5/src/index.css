@@ -17,8 +17,25 @@ body {
 }
 
 .container {
-  max-width: 500px;  
-  border-radius: 10px;
+  max-width: 450px;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 4rem;
+  padding: 2rem;
+  position: relative;
+}
+
+.title::before {
+  content: "";
+  position: absolute;
+  left: 34%;
+  bottom: 0px;
+  width: 30%;
+  background-color: red;
+  height: 3px;
+  border-radius: 5px;
 }
 
 .reviews {
@@ -79,7 +96,34 @@ body {
 /* buttons */
 
 
+.wrapper {
+  width: 53%;
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+}
 
+.random-select {
+  border-radius: 5px;
+  color: red;
+  border: none;
+  outline: none;
+  background-color: rgb(255, 200, 200);    
+
+  padding: 0rem .2rem;
+  cursor: pointer;
+}
+
+.right, .left {
+  border: none;
+  outline: none;
+  background-color: transparent;
+  padding: 0rem .2rem;
+  color: red;
+  cursor: pointer;
+}
 
 
 
