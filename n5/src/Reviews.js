@@ -28,7 +28,13 @@ function Reviews() {
      }
      
      const handlerandom = () => {
-          setIndex(Math.floor(Math.random() * data_len));    
+          const random_number = Math.floor(Math.random() * data_len);
+          if (random_number === index){
+               handlenext();
+          }
+          else {
+               setIndex(random_number);
+          }
      }
 
 
