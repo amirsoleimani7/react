@@ -7,7 +7,8 @@ function Reviews() {
      const [index ,setIndex] = useState(0);
      const {name , job , image , text} = data[index];
      const data_len = data.length;
-     
+     console.log(`index is : ${index}`);     
+
      const handlenext = () => {
           if ((index + 1) == data_len){
                setIndex(0)
@@ -15,26 +16,21 @@ function Reviews() {
           else{
                setIndex(index + 1);
           }
-          
-          console.log(`index is : ${index}`);     
      }
-     
+          
      const handleprev = () => {
           if ((index - 1) == -1){
                setIndex(data_len -1)
           }
           else{
                setIndex(index - 1);
-          }
-     
-          console.log(`index is : ${index}`);
+          }     
      }
      
      const handlerandom = () => {
-          setIndex(Math.floor(Math.random() * 3));    
-          console.log(`index is : ${index}`);          
+          setIndex(Math.floor(Math.random() * data_len));    
      }
-     
+
 
      return (
           <div className="reviews">
