@@ -1,7 +1,7 @@
 import React from 'react'
 import { FaChevronLeft, FaChevronRight, FaQuoteRight } from 'react-icons/fa';
 
-function Reviews({name , job , image, text}) {
+function Reviews(   ) {
      return (
           <div className="reviews">
                <div className='profile-image'>

@@ -1,13 +1,17 @@
 import Reviews from "./Reviews";
+import reviews from "./data";
+
+
 
 function App() {
+
   return (
     <main>
       <div className="container">
         <div className="title">
           <h2>نظرات همکاران</h2>
         </div>
-        <Reviews />
+        <Reviews/>
       </div>
     </main>
   );

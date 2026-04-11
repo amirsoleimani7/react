@@ -17,8 +17,8 @@ body {
 }
 
 .container {
-  max-width: 450px;
-  
+  max-width: 420px;
+
 }
 
 .title {
@@ -125,8 +125,3 @@ body {
   color: red;
   cursor: pointer;
 }
-
-
-
-
-
