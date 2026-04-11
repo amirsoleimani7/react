@@ -3,7 +3,7 @@ const reviews = [
         id: 1,
         name: 'فرزاد معصومی',
         job: 'طراح وب',
-        image: 'https://images.pexels.com/photos/9154716/pexels-photo-9154716.jpeg?cs=srgb&dl=pexels-cottonbro-9154716.jpg&fm=jpg',
+        image: 'https://boom-zrbn.mohtava.cloud/thumbs/api/v1/image/ea6fdc81-df99-39fb-976a-9478d1986b5e?zb_svc=fajr-im-prod&zb_dmn=ipm&zb_type=internal&zb_pl=0&zb_referer=zarebin.ir',
         text: 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است',
     
     },
@@ -11,7 +11,7 @@ const reviews = [
         id: 2,
         name: 'شایان شهینی',
         job: 'گرافیست',
-        image: 'https://images.pexels.com/photos/428364/pexels-photo-428364.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260',
+        image: 'https://boom-zrbn.mohtava.cloud/thumbs/api/v1/image/6bf17cae-91b6-3313-9903-7d537b8ab956?zb_svc=fajr-im-prod&zb_dmn=ipm&zb_type=internal&zb_pl=0&zb_referer=zarebin.ir',
         text: 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است',
     
     },
@@ -19,7 +19,7 @@ const reviews = [
         id: 3,
         name: 'شهین شایانی',
         job: 'برنامه نویس',
-        image: 'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260',
+        image: 'https://boom-zrbn.mohtava.cloud/thumbs/api/v1/image/bc37f6e2-ac0a-3da2-8db7-fd438c102685?zb_svc=fajr-im-prod&zb_dmn=ipm&zb_type=internal&zb_pl=0&zb_referer=zarebin.ir',
         text: 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. ت',
     
     }
