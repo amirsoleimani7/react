@@ -36,8 +36,7 @@ function Reviews() {
                setIndex(random_number);
           }
      }
-
-
+     
      return (
           <div className="reviews">
                <div className='profile-image'>
