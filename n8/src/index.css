@@ -73,7 +73,7 @@ input[type="text"], textarea {
   border: 1px solid #37146d;
   padding-right: .5rem;
   
-  transition: all 100ms ease;
+  transition: all 300ms ease;
 }
 
 input[type="text"]:focus, textarea:focus{
