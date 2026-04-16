@@ -1,4 +1,4 @@
-*{
+* {
   padding: 0;
   margin: 0;
   text-decoration: none;
@@ -8,7 +8,7 @@
 
 body {
   direction: rtl;
-  font-family: 'vazir' !important;
+  font-family: "vazir" !important;
 }
 
 /* links styling */
@@ -17,13 +17,13 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 2rem 15%;
-  
-  background-color: #223346;
+
+  background-color: rgb(107, 105, 105);
 }
 
 .nav ul {
   display: flex;
-  gap: 2rem;  
+  gap: 2rem;
   color: white;
   font-weight: 600;
 }
@@ -49,7 +49,7 @@ body {
   bottom: 0;
   left: 0;
   background-color: #ccc;
-  transition: .4s;
+  transition: 0.4s;
   border-radius: 20px;
   cursor: pointer;
 }
@@ -62,26 +62,25 @@ body {
   left: 4px;
   bottom: 4px;
   background-color: #fff;
-  transition: .4s;
+  transition: 0.4s;
   border-radius: 20px;
 
-  transition: all .4s ease;
+  transition: all 0.4s ease;
 }
 
 input:checked + .slider {
   background-color: black;
 }
 
-input:checked + .slider::before{
+input:checked + .slider::before {
   transform: translateX(26px);
 }
 
 img {
   width: 200px;
   aspect-ratio: 1;
-  object-fit: cover;  
+  object-fit: cover;
 }
-
 
 .content .container {
   margin-top: 2rem;
@@ -96,11 +95,19 @@ img {
   flex-wrap: wrap;
 }
 
-
 .card-item {
   color: white;
   text-align: center;
-  padding: .5rem;
+  padding: 0.5rem;
   border-radius: 10px;
   background-color: #223346;
+}
+
+.dark-mode .header .nav {
+  background-color: #223346;
+}
+
+.dark-mode {
+  background-color: #3a526e;
+  height: 100vh;
 }

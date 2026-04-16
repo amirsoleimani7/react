@@ -3,11 +3,9 @@ import { useState } from "react";
 function App() {
   
   const [is_active, setActive] = useState(false);  
-  console.log(`state is :  ${is_active}`);
-  
-  return (
     
-    <div className="app">
+  return (  
+    <div className={`app ${is_active ? "dark-mode" : ""}`}>
       <header className="header">
         <div className="container">
           <div className="nav">
