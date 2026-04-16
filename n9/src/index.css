@@ -107,7 +107,14 @@ img {
   background-color: #223346;
 }
 
+
+.app {
+  transition: all .4s ease;  
+  height: 200px;
+}
+
 .dark-mode {
   background-color: #3a526e;
   height: 100vh;
+  color: white ;
 }
