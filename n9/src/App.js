@@ -1,9 +1,31 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function App() {
   
-  const [is_active, setActive] = useState(false);  
+  const getActive = () => {
     
+    const initialActive = localStorage.getItem('is_active');
+    
+    if(initialActive == null){
+      if(window.matchMedia("(prefers-color-scheme: dark)").matches){
+        return true;
+      }else{
+        return false;
+      }
+    }
+    
+    else{
+     return JSON.parse(localStorage.getItem("is_active")) 
+    }
+  }
+  
+  const [is_active, setActive] = useState(getActive());  
+    
+  useEffect(() => {
+      localStorage.setItem("is_active" ,JSON.stringify(is_active));
+  },[is_active])
+
+     
   return (  
     <div className={`app ${is_active ? "dark-mode" : ""}`}>
       <header className="header">
@@ -19,14 +41,13 @@ function App() {
                 onChange={() => setActive(!is_active)}
                 type="checkbox"
                 checked={is_active}
-              />              
-              
+              />
               <span className={`slider round`}></span>
             </label>
           </div>
         </div>
       </header>
-
+      
       <div className="content">
         <div className="container">
           <h1>{is_active ? "دارک مود فعال شده و فضا خاموشه" : "لایت مود فعال شده و فضا روشنه"}</h1>
