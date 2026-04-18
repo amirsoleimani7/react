@@ -17,12 +17,13 @@ function Sidebar() {
   return (
     <aside className={`sidebar ${open ? "open" : ""}`}>
       <div className="sidebar-header">
-        {
-          open && <h1>الکی</h1>
-        }
         <button className="close-btn" onClick={handleOpen}>
             <img src={logo} alt="" className="logo" />
         </button>
+        {
+          open && <h1>الکی</h1>
+        }
+        
       </div>
       <div className={`sep ${open && "open"}`}>
         {
