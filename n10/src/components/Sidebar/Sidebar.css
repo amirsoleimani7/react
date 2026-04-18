@@ -8,8 +8,8 @@ main styling
 .sidebar {
     background-color: var(--sidebar-color);
     
-    width: 100px;
-    height: calc(100vh - 2 * var(--main-padding));
+    width: 60px;
+    height: calc(100vh - 4 * var(--main-padding));
     border-radius: var(--sidebar-br);
     padding: var(--sidebar-p);
 
@@ -17,6 +17,7 @@ main styling
     align-items: center;
     flex-direction:column;
 }
+
 
 /* 
 =================================
@@ -45,8 +46,48 @@ image logo stlying
 }
 
 
+/* 
+=================================
+links styling
+=================================
+*/
+
+.links {
+    display: flex;
+    flex-direction:column;
+    align-items: center;
+    gap: var(--main-padding);
+    /* background-color: aqua; */
+    width: 100%;   
+}
 
 
+.links li {
+    border-radius: var(--sidebar-br);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    transition: all 100ms ease;
+}
+
+.links li:hover{
+    background-color: white ;    
+}
+
+.links li:hover a{
+    color: black;
+}
+
+.links li a{
+    height: 60px;
+    font-size: 30px;
+    font-weight: 600;
+    color: white;
+        
+    display: flex;
+    justify-content: center;
+    align-items: center;    
+}
 
 
 
