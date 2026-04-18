@@ -9,15 +9,32 @@ main styling
     background-color: var(--sidebar-color);
     
     width: 60px;
-    height: calc(100vh - 4 * var(--main-padding));
+    height: calc(100vh - 5 * var(--main-padding));
     border-radius: var(--sidebar-br);
     padding: var(--sidebar-p);
 
     display: flex;
     align-items: center;
     flex-direction:column;
+
+    transition: all 400ms ease;
 }
 
+.sidebar.open{
+    width: 300px;
+}
+
+.sidebar-header {
+    width: 100%;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-header h1{
+    color: white;
+}
 
 /* 
 =================================
@@ -27,6 +44,10 @@ image logo stlying
 .logo {
     width: 100%;
     aspect-ratio: 1;
+}
+
+.logo:hover{
+    cursor: pointer;    
 }
 
 .close-btn{
@@ -57,7 +78,6 @@ links styling
     flex-direction:column;
     align-items: center;
     gap: var(--main-padding);
-    /* background-color: aqua; */
     width: 100%;   
 }
 
@@ -71,11 +91,19 @@ links styling
 }
 
 .links li:hover{
-    background-color: white ;    
+    background-color: white ;
+    cursor: pointer;
 }
 
 .links li:hover a{
+    scale: 1.1;
     color: black;
+}
+
+.links li:active {
+    scale: 1.05;
+
+    background-color: white;
 }
 
 .links li a{
@@ -87,6 +115,8 @@ links styling
     display: flex;
     justify-content: center;
     align-items: center;    
+    gap: 1rem;
+    transition: all 100ms ease;
 }
 
 

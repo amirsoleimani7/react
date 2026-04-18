@@ -9,7 +9,7 @@ export const links = [
      },
      {
           id: 2,
-          url: '/tean',
+          url: '/team',
           text: 'تیم ما',
           icon: <FaUserFriends />
      },

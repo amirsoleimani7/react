@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { links } from "../../data";
 import logo from "../../logo.png";
 import { FaTimes } from "react-icons/fa";
@@ -6,23 +6,35 @@ import { keyboard } from "@testing-library/user-event/dist/keyboard";
 import "./Sidebar.css"
 
 function Sidebar() {
+  
+  const [open, setOpen] = useState(false);
+  
+  const handleOpen= (e) => {
+    e.preventDefault();  // Stops page refresh/navigation
+    setOpen(!open);
+  }
+
   return (
-    
-    <aside className="sidebar show-sidebar">
+    <aside className={`sidebar ${open ? "open" : ""}`}>
       <div className="sidebar-header">
-        <button className="close-btn">
+        {
+          open && <h1>Zizigolo</h1>
+        }
+        <button className="close-btn" onClick={handleOpen}>
             <img src={logo} alt="" className="logo" />
         </button>
       </div>
       <div className="sep"></div>
       <ul className="links">
         {links.map((link) => {
-          const { id, url, text, icon } = link;
+          const { id, url, text, icon} = link;
           return (
-            <li key={id}>
+            <li key={id} onClick={handleOpen}>
               <a href={url}>
                 {icon}
-                {/* {text} */}
+                {
+                  open && text
+                }
               </a>
             </li>
           );
