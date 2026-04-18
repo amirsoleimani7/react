@@ -7,14 +7,14 @@ import "./Sidebar.css"
 
 function Sidebar() {
   return (
+    
     <aside className="sidebar show-sidebar">
       <div className="sidebar-header">
-        <img src="./logo.png" alt="" className="logo" />
         <button className="close-btn">
-          <FaTimes />
+            <img src={logo} alt="" className="logo" />
         </button>
       </div>
-
+      <div className="sep"></div>
       <ul className="links">
         {links.map((link) => {
           const { id, url, text, icon } = link;
@@ -22,12 +22,13 @@ function Sidebar() {
             <li key={id}>
               <a href={url}>
                 {icon}
-                {text}
+                {/* {text} */}
               </a>
             </li>
           );
         })}
       </ul>
+      <div className="sep"></div>
     </aside>
   );
 }

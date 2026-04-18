@@ -1,6 +1,11 @@
 :root {
+  --main-padding : 1rem;
+
+
+  
   --sidebar-color : #222637;
   --sidebar-br: 10px;
+  --sidebar-p: 20px;
 }
 
 *{
@@ -14,7 +19,7 @@
 body {  
   direction: rtl;
   font-family: 'vazir' !important;
-  padding: 2rem;
+  padding: var(--main-padding);
 }
 
 
