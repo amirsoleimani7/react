@@ -3,7 +3,6 @@ import { links } from "../../data";
 import logo from "../../logo.png";
 import "./Sidebar.css"
 
-
 function Sidebar() {
   
   const [open, setOpen] = useState(false);
