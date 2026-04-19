@@ -1,19 +1,22 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { links } from "../../data";
 import logo from "../../logo.png";
 import { FaTimes } from "react-icons/fa";
 import { keyboard } from "@testing-library/user-event/dist/keyboard";
 import "./Sidebar.css"
-import { AppContext,GlobalContext} from "../../context";
-
+import {useGlobalContext} from "../../context";
 
 function Sidebar() {
-
-  const data = GlobalContext();
-  console.log(`data is : ${data}`);     
-
+  
+  const data = useGlobalContext();
   const [open, setOpen] = useState(false);
   
+  
+  // when the value of data meaning data.open changes
+  useEffect(() => {
+    setOpen(data.open);
+  },[data])  
+
   const handleOpen= (e) => {
     e.preventDefault();  
     setOpen(!open);
