@@ -1,0 +1,63 @@
+@import url("../../index.css");
+
+.container{
+    width: 100%;
+    background-color: red;
+    /* border-radius: var(--sidebar-br); */
+}
+
+.ShowBooks{    
+    background-color: white;
+    width: 100%;
+    color: white;
+}
+
+
+.header {
+    
+}
+
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    border: 1px solid red;
+    position: relative;
+}
+
+
+.title-header{
+    position: relative;        
+padding-right:2rem ;
+    color: var(--show-books-color);
+}
+
+.title-header::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    right: 0px;
+    top: 30%;
+    
+    background-color: var(--show-books-color);
+    border-radius: 5px;
+}
+
+.descriptipn{
+    color: rgb(136, 136, 136);    
+    
+}
+
+
+.title{
+    padding: 1rem;
+
+}
+
+
+
+
+
