@@ -1,6 +1,4 @@
-import {FaYoutube,FaFacebook,FaTwitter,FaLinkedin,FaHome,FaUserFriends,FaFolderOpen,FaCalendarAlt,FaWpforms,FaRegAddressBook,FaList} from 'react-icons/fa'
-import { FaPlus, FaPlusCircle, FaPlusSquare } from 'react-icons/fa';
-
+import { FaPlus,FaList } from 'react-icons/fa';
 
 export const links = [
      {
