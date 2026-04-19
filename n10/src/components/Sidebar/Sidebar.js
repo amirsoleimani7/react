@@ -1,17 +1,16 @@
-import React, { useState,useContext } from "react";
+import React, { useState } from "react";
 import { links } from "../../data";
 import logo from "../../logo.png";
 import { FaTimes } from "react-icons/fa";
 import { keyboard } from "@testing-library/user-event/dist/keyboard";
 import "./Sidebar.css"
-import { AppContext } from "../../context";
+import { AppContext,GlobalContext} from "../../context";
 
 
 function Sidebar() {
 
-  const data = useContext(AppContext);
+  const data = GlobalContext();
   console.log(`data is : ${data}`);     
-       
 
   const [open, setOpen] = useState(false);
   
