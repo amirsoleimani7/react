@@ -1,63 +1,85 @@
 @import url("../../index.css");
 
-.container{
-    width: 100%;
-    background-color: red;
-    /* border-radius: var(--sidebar-br); */
+.container {
+  width: 100%;
+  border-radius: var(--sidebar-br);
+  box-shadow: 0px 0px 5px gray;    
+  display: flex;
+  flex-direction:column;
+  border-radius: var(--sidebar-br);
+  overflow: hidden;
 }
 
-.ShowBooks{    
-    background-color: white;
-    width: 100%;
-    color: white;
+.ShowBooks {
+  background-color: var(--sidebar-color);
+  /* border-radius: var(--sidebar-br); */
+  height: 500px;
+  width: 100%;
+  color: white; 
+  height: 100%;  
 }
-
 
 .header {
-    
 }
-
 
 .info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: white;
-    border: 1px solid red;
-    position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--sidebar-color);
+  position: relative;
+  padding: 0rem 1rem;
+  /* border-radius: var(--sidebar-br);   */
 }
 
-
-.title-header{
-    position: relative;        
-padding-right:2rem ;
-    color: var(--show-books-color);
+.title-header {
+  position: relative;
+  padding-right: 2rem;
+  color: var(--show-books-color);
 }
 
 .title-header::before {
-    content: "";
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    right: 0px;
-    top: 30%;
-    
-    background-color: var(--show-books-color);
-    border-radius: 5px;
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  right: 0px;
+  top: 15%;
+
+  background-color: var(--show-books-color);
+  border-radius: 2px;
+
+  border-top-right-radius: 10px;
 }
 
-.descriptipn{
-    color: rgb(136, 136, 136);    
-    
+.descriptipn {
+  color: white;
 }
 
-
-.title{
-    padding: 1rem;
-
+.title {
+  padding: 1rem;
 }
 
+/* 
+==============================
+indicator styling
+==============================
+*/
+.active-records {
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
 
+.indicator {
+  width: 12px;
+  height: 12px;
+  background-color: green;
+  border-radius: 10px;
+  box-shadow: 0px 0px 5px green;
+}
 
+/* 
 
-
+*/

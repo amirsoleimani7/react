@@ -6,18 +6,18 @@ function ShowBooks() {
     <>
       <div className="container">
         <div className="info">
-            
+                      
             <div className="title">
               <h2 className="title-header">لیست کتاب‌ها</h2>
               <p className="descriptipn">شماره و اسم کتاب و نام نویسنده ...</p>
             </div>
 
-            <div className="acttive-records">
-              <span className="indicator"></span>
-              <p className="number">تعداد کتاب ها ۶ تا است.</p>
+            <div className="active-records">
+              <div className="indicator"></div>
+              <p className="number">تعداد کتاب ها ۶ تا است</p>
             </div>
         </div>
-      <table  className="ShowBooks">
+      <table className="ShowBooks">
         {" "}
         <thead className="header">
           <tr>
