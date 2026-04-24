@@ -7,17 +7,26 @@ import {useGlobalContext} from "../context/context"
 function Sidebar() {
   
   const handle = useGlobalContext();
-  console.log(`pageIndex is : ${handle.pageIndex}`);
-
+  console.log(`pageIndex is : ${handle.pageIndex}`);  
+  
+  
   const [open, setOpen] = useState(false);
   
   const handleOpen= (e) => {
     e.preventDefault();  
-    setOpen(!open);
-    const url = e.currentTarget.getAttribute('data-url');
-    handle.handle_page_index(url);
-  }
+    
 
+    if (e.currentTarget.className == "close-btn"){
+      setOpen(!open);
+      handle.handle_page_index(handle.pageIndex);
+    }
+    else{
+      const url = e.currentTarget.getAttribute('data-url');    
+      handle.handle_page_index(url);
+    }
+  }
+  
+  
   return (
     <aside className={`sidebar ${open ? "open" : ""}`}>
       <div className="sidebar-header">

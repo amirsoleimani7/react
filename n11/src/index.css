@@ -1,6 +1,13 @@
 :root {
   --main-padding : 1rem;
 
+--primary-accent: #6c5ce7;      /* Purple - adds energy */
+--primary-accent-hover: #7d6ef0; /* Lighter purple */
+--secondary-accent: #00cec9;     /* Teal - fresh contrast */
+--accent-blue: #3498db;          /* Clean blue */
+--accent-gold: #f1c40f;          /* Warm highlight */
+
+
 
   
   --sidebar-color : #222637;
@@ -26,6 +33,7 @@ body {
   padding: var(--main-padding);
   background-color: #e5ecf9;
 }
+
 
 /* mainapp styling */
 .main {
