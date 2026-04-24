@@ -10,13 +10,15 @@
   overflow: hidden;
 }
 
+.container.close{
+  display: none;
+}
+
 .ShowBooks {
   background-color: var(--sidebar-color);
   /* border-radius: var(--sidebar-br); */
-  height: 500px;
   width: 100%;
   color: white; 
-  height: 100%;  
 }
 
 .header {
@@ -81,5 +83,28 @@ indicator styling
 }
 
 /* 
-
+==============================
+table cells styling 
+==============================
 */
+
+.ShowBooks tr:nth-child(off) {
+  background-color: var(--zebra-even);
+}
+
+.ShowBooks tr:nth-child(even) {
+  background-color: var(--zebra-odd);
+}
+
+thead tr{
+  background-color: var(--zebra-odd);
+}
+
+td{
+  height: 40px;
+}
+
+th , td{
+  border: none;
+  text-align: center;
+}

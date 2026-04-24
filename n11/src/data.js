@@ -3,15 +3,15 @@ import { FaPlus,FaList } from 'react-icons/fa';
 export const links = [
      {
           id: 1,
-          url: '/',
-          text: 'اضافه کردن',
-          icon: <FaPlus />
+          url: 'home',
+          text: 'دیدن لیست',
+          icon: <FaList />
      },
      {
           id: 2,
-          url: '/team',
-          text: 'دیدن لیست',
-          icon: <FaList />
+          url: 'add',
+          text: 'اضافه کردن',
+          icon: <FaPlus />,
      },
      
      // {

@@ -1,0 +1,10 @@
+@import url('../../index.css');
+
+
+.container {
+    background-color: var(--sidebar-color);
+}
+
+.container.close{
+    display: none;    
+}

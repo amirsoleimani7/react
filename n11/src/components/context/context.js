@@ -1,26 +1,18 @@
 import React, { useContext, useState } from "react";
 
-
 const AppContext = React.createContext();
 
-
 const AppProvider = ({children}) => {
-    
-    const [list, setList] = useState([{}]);
-    
-    function addBook({BookName, BookAuthor, BookNum}){
-        
-        // making a new item 
-        const new_item = {
-            name: BookName,
-            author: BookAuthor,
-            num: BookNum
-        }
-        
-        setList([...list, new_item]);
+
+
+    // handling page index stuff
+    const [pageIndex, setPageIndex] = useState('home');
+    const handle_page_index = (page) => {
+        setPageIndex(page);
     }
     
-    return <AppContext.Provider value={{list}}>{children}</AppContext.Provider>
+    
+    return <AppContext.Provider value={{pageIndex, handle_page_index}}>{children}</AppContext.Provider>
 }
 
 export const useGlobalContext = () => {    

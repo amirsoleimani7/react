@@ -1,10 +1,15 @@
-import React from "react";
+import React , {useEffect, useState} from "react";
 import "./showBooks.css"
+import {useGlobalContext} from "../context/context"
+
 
 function ShowBooks() {
+
+  const handle = useGlobalContext();
+
   return (
     <>
-      <div className="container">
+      <div className={`container ${handle.pageIndex == "home" ? "" : "close"}`}>
         <div className="info">
                       
             <div className="title">

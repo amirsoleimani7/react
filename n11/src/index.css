@@ -8,6 +8,8 @@
   --sidebar-p: 20px;
 
   --show-books-color : rgb(230, 230, 230);
+  --zebra-even:   #272b3d;
+  --zebra-odd:  #495174;
 }
 
 *{
@@ -31,4 +33,3 @@ body {
   justify-content: space-between;
   gap: 1rem;
 }
-

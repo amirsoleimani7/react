@@ -2,16 +2,22 @@ import React, {useState } from "react";
 import { links } from "../../data";
 import logo from "../../logo.png";
 import "./Sidebar.css"
+import {useGlobalContext} from "../context/context"
 
 function Sidebar() {
   
+  const handle = useGlobalContext();
+  console.log(`pageIndex is : ${handle.pageIndex}`);
+
   const [open, setOpen] = useState(false);
   
   const handleOpen= (e) => {
     e.preventDefault();  
     setOpen(!open);
+    const url = e.currentTarget.getAttribute('data-url');
+    handle.handle_page_index(url);
   }
-  
+
   return (
     <aside className={`sidebar ${open ? "open" : ""}`}>
       <div className="sidebar-header">
@@ -32,7 +38,7 @@ function Sidebar() {
         {links.map((link) => {
           const { id, url, text, icon} = link;
           return (
-            <li key={id} className={`${open && "open"}`} onClick={handleOpen}>
+            <li key={id} data-url={url} className={`${open && "open"}`} onClick={handleOpen}>
               <a href={url} className={`${open && "open"}`}>
                 {icon}
                 {

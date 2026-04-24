@@ -1,14 +1,20 @@
 import React from "react";
+import {useGlobalContext} from "../context/context"
+import "./addBook.css"
 
-function addBook(){
+
+function AddBook(){
     
+    const handle = useGlobalContext();
     return (
         <>
-            adding book section
+            <div className={`container ${handle.pageIndex == "add" ? "" : "close"}`}>
+                this is add book section
+            </div>
         </>
     )
 
 }
 
 
-export default addBook;
+export default AddBook;
