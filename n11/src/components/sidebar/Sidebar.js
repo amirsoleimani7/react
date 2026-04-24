@@ -14,9 +14,7 @@ function Sidebar() {
   
   const handleOpen= (e) => {
     e.preventDefault();  
-    
-
-    if (e.currentTarget.className == "close-btn"){
+    if (e.currentTarget.className === "close-btn"){
       setOpen(!open);
       handle.handle_page_index(handle.pageIndex);
     }

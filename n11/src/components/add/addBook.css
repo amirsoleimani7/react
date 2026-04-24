@@ -16,13 +16,29 @@
 }
 
 .form-section {
+    color: white;
     width: 300px;
     display: flex;
     flex-direction: column;
-    background-color: gray;
+    background-color: #2d303e;
     gap: .5rem;
     padding: 1rem;
     border-radius: var(--sidebar-br);
 }
+
+.input-field {
+    padding: 1rem .5rem;
+    border: none;
+    border-radius: var(--sidebar-br);    
+}
+
+.form-section button {
+    padding: .5rem .5rem;
+    border-radius: var(--sidebar-br);
+    cursor: pointer;
+    border: none;
+
+}
+
 
 

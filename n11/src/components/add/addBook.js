@@ -12,8 +12,7 @@ function AddBook(){
         // book adding implmentation
         console.log(`we are in handle submit`);        
     }
-
-
+    
     return (
         <>
             <div className={`container-add ${handle.pageIndex == "add" ? "" : "close"}`}>
@@ -21,24 +20,23 @@ function AddBook(){
 
                     <label htmlFor="bookName">نام کتاب : </label>
                     <input 
+                        className="input-field"
                         type="text"
-                        name="bookName"
-                        placeholder="نام کتاب"
-                        
+                        name="bookName"                        
                     />
-
+                    
                     <label htmlFor="bookAuthor">نویسنده کتاب : </label>                    
                     <input 
+                        className="input-field"
                         type="text" 
                         name="bookAuthor"
-                        placeholder="نویسنده کتاب"
                     />
 
                     <label htmlFor="bookNumber">شماره کتاب : </label>                    
                     <input  
+                        className="input-field"
                         type="text"
                         name="bookNumber"
-                        placeholder="شماره کتاب"
                     />   
                     
                     <button type="submit">اضافه کردن</button>
