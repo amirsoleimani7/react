@@ -2,22 +2,42 @@ import React from "react";
 import {useGlobalContext} from "../context/context"
 import "./addBook.css"
 
+function form_check(name, author, number){
+    if (name === "" || author === "" || number === ""){
+        alert("empty field not allowed!");
+        return false;
+    }    
+    return true;
+}
+
 
 function AddBook(){
     
     const handle = useGlobalContext();
     
     const handleSubmit = (e) => {
-        e.preventDefault();
-        // book adding implmentation
-        console.log(`we are in handle submit`);        
+        e.preventDefault(); 
+
+        // reading the names
+        const formData = new FormData(e.target);
+    
+        const name = formData.get('bookName');
+        const author = formData.get('bookAuthor');
+        const number = formData.get('bookNumber');
+        
+        if (form_check(name,author,number)){
+            alert(`u added the book : ${name}`);    
+        }
+
+        // cleaning up the fields
+        e.target.reset();
     }
     
     return (
         <>
             <div className={`container-add ${handle.pageIndex == "add" ? "" : "close"}`}>
                 <form className="form-section" onSubmit={handleSubmit}>
-
+                    
                     <label htmlFor="bookName">نام کتاب : </label>
                     <input 
                         className="input-field"
@@ -35,7 +55,7 @@ function AddBook(){
                     <label htmlFor="bookNumber">شماره کتاب : </label>                    
                     <input  
                         className="input-field"
-                        type="text"
+                        type="number"
                         name="bookNumber"
                     />   
                     

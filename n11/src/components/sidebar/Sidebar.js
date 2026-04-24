@@ -7,7 +7,7 @@ import {useGlobalContext} from "../context/context"
 function Sidebar() {
   
   const handle = useGlobalContext();
-  console.log(`pageIndex is : ${handle.pageIndex}`);  
+  // console.log(`pageIndex is : ${handle.pageIndex}`);  
   
   
   const [open, setOpen] = useState(false);
