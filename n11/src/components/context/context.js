@@ -31,17 +31,19 @@ const AppProvider = ({children}) => {
             return;
         }
     
-        
         setBook([...books,new_book]);
         alert(`u added the book : ${new_book.bookName}`);    
     }
 
+
+    const delete_book = (book_number) => {        
+        const list_with_deleted = books.filter(x => x.bookNumber !== book_number);
+        setBook(list_with_deleted);
+    }
+
     
 
-
-    
-
-    return <AppContext.Provider value={{pageIndex, books, add_book, handle_page_index}}>{children}</AppContext.Provider>
+    return <AppContext.Provider value={{pageIndex, books, add_book, handle_page_index,delete_book}}>{children}</AppContext.Provider>
 }
 
 export const useGlobalContext = () => {    

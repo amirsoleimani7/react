@@ -12,7 +12,7 @@ function ShowBooks() {
     for (let i = 0; i < handle.books.length; ++i){
       if (handle.books[i].bookNumber === e.currentTarget.getAttribute('book-no')){
         console.log(`book name of the matched book is: ${handle.books[i].bookName}`);
-        
+        handle.delete_book(e.currentTarget.getAttribute('book-no'));
       }
     }
     console.log(`no matchs were found :(`);

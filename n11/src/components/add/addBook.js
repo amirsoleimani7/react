@@ -35,9 +35,10 @@ function AddBook(){
         e.target.reset();
     }
     
+
     return (
         <>
-            <div className={`container-add ${handle.pageIndex == "add" ? "" : "close"}`}>
+            <div className={`container-add ${handle.pageIndex === "add" ? "" : "close"}`}>
                 <form className="form-section" onSubmit={handleSubmit}>
                     
                     <label htmlFor="bookName">نام کتاب : </label>
