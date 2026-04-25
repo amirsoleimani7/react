@@ -9,6 +9,9 @@
   border-radius: var(--sidebar-br);
   overflow: hidden;
   background-color: var(--sidebar-color);
+  height: calc(100vh - 2.4 * var(--main-padding));
+  overflow-y: scroll;
+  
 }
 
 .container.close {
@@ -17,12 +20,12 @@
 
 .ShowBooks {
   background-color: var(--sidebar-color);
-  /* border-radius: var(--sidebar-br); */
   width: 100%;
   color: white;
 }
 
 .header {
+  
 }
 
 .info {
@@ -32,7 +35,6 @@
   background-color: var(--sidebar-color);
   position: relative;
   padding: 0rem 1rem;
-  /* border-radius: var(--sidebar-br);   */
 }
 
 .title-header {
@@ -88,7 +90,6 @@ indicator styling
 table cells styling 
 ==============================
 */
-
 .ShowBooks tr:nth-child(off) {
   background-color: var(--zebra-even);
 }
@@ -113,5 +114,13 @@ td {
 
 /* 
 ==============================
+delete button styling 
 ==============================
 */
+.delete{ 
+  background-color: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}

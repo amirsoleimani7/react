@@ -11,14 +11,21 @@ function ShowBooks() {
   const handleDelete = (e) => {
     
   }
-
+  
+  // console.log(`len is ; ${handle.books}`);
+  
+  
   useEffect(()=> {
-    handle.books.map((book,index) => {
-        console.log(`book number : ${index}`);
-        console.log(`book name : ${book.bookName}`);
-        console.log(`book author : ${book.bookAuthor}`);  
-    })
+    // handle.books.map((book,index) => {
+    //     // console.log(`book number : ${index}`);
+    //     // console.log(`book name : ${book.bookName}`);
+    //     // console.log(`book author : ${book.bookAuthor}`);  
+    // })
     
+    // for (let i = 0; i < handle.books.lenght; ++i){
+    //   console.log(`book number1 : ${handle.books[i].bookNumber}`);
+    // }
+  
   },[handle.books])
 
   return (
@@ -33,7 +40,7 @@ function ShowBooks() {
 
             <div className="active-records">
               <div className="indicator"></div>
-              <p className="number">تعداد کتاب ها ۶ تا است</p>
+              <p className="number">تعداد کتاب ها{handle.books.lenght} تا است</p>
             </div>
         </div>
       <table className="ShowBooks">
@@ -54,7 +61,7 @@ function ShowBooks() {
                 const book_number = book.bookNumber;
                 
                 return (
-                <tr>
+                <tr key={index}>
                   <td>{book_number}</td>
                   <td>{book_name}</td>
                   <td>{book_auhtor}</td>
@@ -68,14 +75,102 @@ function ShowBooks() {
             <td>Row 1, Col 2</td>
             <td>Row 1, Col 3</td>
             <td><FaTrashAlt/></td>
+          </tr>
 
+          <tr>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+            <td><FaTrashAlt/></td>
           </tr>
           <tr>
-            <td>Row 2, Col 1</td>
-            <td>Row 2, Col 2</td>
-            <td>Row 2, Col 3</td>
-            <td>Row 2, Col 4</td>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+            <td><FaTrashAlt/></td>
           </tr>
+          <tr>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+            <td><FaTrashAlt/></td>
+          </tr>
+          <tr>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+            <td><FaTrashAlt/></td>
+          </tr>
+          <tr>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+            <td><FaTrashAlt/></td>
+          </tr>
+          <tr>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+            <td><FaTrashAlt/></td>
+          </tr>
+
+
+          <tr>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+            <td><FaTrashAlt/></td>
+          </tr>
+          <tr>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+            <td><FaTrashAlt/></td>
+          </tr>
+          <tr>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+            <td><FaTrashAlt/></td>
+          </tr>
+          <tr>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+            <td><FaTrashAlt/></td>
+          </tr>
+          <tr>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+            <td><FaTrashAlt/></td>
+          </tr>
+          <tr>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+            <td><FaTrashAlt/></td>
+          </tr>
+          <tr>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+            <td><FaTrashAlt/></td>
+          </tr>
+          <tr>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+            <td><FaTrashAlt/></td>
+          </tr>
+
+          <tr>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+            <td><FaTrashAlt/></td>
+          </tr>
+
         </tbody>
       </table>
       </div>
