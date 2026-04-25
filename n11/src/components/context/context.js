@@ -14,7 +14,7 @@ const AppProvider = ({children}) => {
     
     // adding book stuff 
     const [books, setBook] = useState([])
-
+    
     const add_book = (name , author , number) => {
         const new_book = {
             bookName : name,
@@ -22,8 +22,9 @@ const AppProvider = ({children}) => {
             bookNumber : number
         }    
         setBook([...books,new_book]);
-
     }
+    
+    
     
     
     return <AppContext.Provider value={{pageIndex, books, add_book, handle_page_index}}>{children}</AppContext.Provider>

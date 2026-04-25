@@ -7,26 +7,18 @@ import {useGlobalContext} from "../context/context"
 function ShowBooks() {
 
   const handle = useGlobalContext();
-
+  
   const handleDelete = (e) => {
-    
+        
+    for (let i = 0; i < handle.books.length; ++i){
+      if (handle.books[i].bookNumber === e.currentTarget.getAttribute('book-no')){
+        console.log(`book name of the matched book is: ${handle.books[i].bookName}`);
+        // need to delete it from the list
+        
+      }
+    }
+    console.log(`no matchs were found :(`);
   }
-  
-  // console.log(`len is ; ${handle.books}`);
-  
-  
-  useEffect(()=> {
-    // handle.books.map((book,index) => {
-    //     // console.log(`book number : ${index}`);
-    //     // console.log(`book name : ${book.bookName}`);
-    //     // console.log(`book author : ${book.bookAuthor}`);  
-    // })
-    
-    // for (let i = 0; i < handle.books.lenght; ++i){
-    //   console.log(`book number1 : ${handle.books[i].bookNumber}`);
-    // }
-  
-  },[handle.books])
 
   return (
     <>
@@ -40,7 +32,7 @@ function ShowBooks() {
 
             <div className="active-records">
               <div className="indicator"></div>
-              <p className="number">تعداد کتاب ها{handle.books.lenght} تا است</p>
+              <p className="number">تعداد کتاب ها {handle.books.length} تا است</p>
             </div>
         </div>
       <table className="ShowBooks">
@@ -65,111 +57,11 @@ function ShowBooks() {
                   <td>{book_number}</td>
                   <td>{book_name}</td>
                   <td>{book_auhtor}</td>
-                  <td> <button className="delete" onClick={handleDelete}><FaTrashAlt/> </button>  </td>
+                  <td><button className="delete" book-no={book_number} onClick={handleDelete}><FaTrashAlt/> </button>  </td>
                 </tr>
                 )
             })
           }
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
-
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
-
-
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
-
-          <tr>
-            <td>Row 1, Col 1</td>
-            <td>Row 1, Col 2</td>
-            <td>Row 1, Col 3</td>
-            <td><FaTrashAlt/></td>
-          </tr>
 
         </tbody>
       </table>
