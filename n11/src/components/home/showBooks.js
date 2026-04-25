@@ -60,9 +60,12 @@ function ShowBooks() {
                 )
             })
           }
-
+          
         </tbody>
       </table>
+      {
+        handle.books.length === 0 ?<div className="empty">کتابی در کتابخانه نیست.</div> :  <></>
+      }
       </div>
     </>
   );

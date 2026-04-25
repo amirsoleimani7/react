@@ -18,6 +18,13 @@
   display: none;
 }
 
+.empty{
+  text-align: center;
+  color: white;
+  font-size: 24px;
+  margin-top: 2rem;
+}
+
 .ShowBooks {
   background-color: var(--sidebar-color);
   width: 100%;

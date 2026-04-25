@@ -25,31 +25,31 @@ const AppProvider = ({children}) => {
         console.log(query_book);
 
         if (query_book !== undefined){
-            alert("duplicate bookNumber was found!");
-            
+            alert("duplicate bookNumber was found!");            
             return;
         }
-    
-        setBook([...books,new_book]);
+        
+        const updated_list = ([...books,new_book]);
+        setBook(updated_list);
         alert(`u added the book : ${new_book.bookName}`);    
+        localStorage.setItem('books',JSON.stringify(updated_list));    
     }
+
 
     // deleting books
     const delete_book = (book_number) => {        
         const list_with_deleted = books.filter(x => x.bookNumber !== book_number);
         setBook(list_with_deleted);
+        localStorage.setItem('books',JSON.stringify(list_with_deleted));    
     }
 
     // saving in localstorage
-    useEffect(() => {
-        if (books.length !== 0){
-            localStorage.setItem('books',JSON.stringify(books));
-        }
-        else{
-            console.log(`we have refreshed and saved data loaded`);
-            setBook(JSON.parse(localStorage.getItem('books')));
-        }
-    },[books]);
+    // useEffect(() => {
+    //     setBook(JSON.parse(localStorage.getItem('books')));        
+    // },[books]);
+    
+
+
 
     return <AppContext.Provider value={{pageIndex, books, add_book, handle_page_index,delete_book}}>{children}</AppContext.Provider>
 }
