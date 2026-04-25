@@ -8,12 +8,10 @@ function ShowBooks() {
 
   const handle = useGlobalContext();
   
-  const handleDelete = (e) => {
-        
+  const handleDelete = (e) => {      
     for (let i = 0; i < handle.books.length; ++i){
       if (handle.books[i].bookNumber === e.currentTarget.getAttribute('book-no')){
         console.log(`book name of the matched book is: ${handle.books[i].bookName}`);
-        // need to delete it from the list
         
       }
     }
@@ -22,7 +20,7 @@ function ShowBooks() {
 
   return (
     <>
-      <div className={`container ${handle.pageIndex == "home" ? "" : "close"}`}>
+      <div className={`container ${handle.pageIndex === "home" ? "" : "close"}`}>
         <div className="info">
                       
             <div className="title">

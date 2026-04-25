@@ -21,12 +21,26 @@ const AppProvider = ({children}) => {
             bookAuthor : author,
             bookNumber : number
         }    
+
+        const query_book = books.find(x => x.bookNumber === new_book.bookNumber);
+        console.log(query_book);
+
+        if (query_book !== undefined){
+            alert("duplicate bookNumber was found!");
+            
+            return;
+        }
+    
+        
         setBook([...books,new_book]);
+        alert(`u added the book : ${new_book.bookName}`);    
     }
+
     
+
+
     
-    
-    
+
     return <AppContext.Provider value={{pageIndex, books, add_book, handle_page_index}}>{children}</AppContext.Provider>
 }
 

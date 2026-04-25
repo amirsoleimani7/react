@@ -29,7 +29,6 @@ function AddBook(){
         if (form_check(name,author,number)){
             // need to add here
             handle.add_book(name,author, number);
-            alert(`u added the book : ${name}`);    
         }
 
         // cleaning up the fields
