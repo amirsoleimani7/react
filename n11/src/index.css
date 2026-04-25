@@ -1,11 +1,11 @@
 :root {
   --main-padding : 1rem;
 
---primary-accent: #6c5ce7;      /* Purple - adds energy */
---primary-accent-hover: #7d6ef0; /* Lighter purple */
---secondary-accent: #00cec9;     /* Teal - fresh contrast */
---accent-blue: #3498db;          /* Clean blue */
---accent-gold: #f1c40f;          /* Warm highlight */
+  --primary-accent: #6c5ce7;      /* Purple - adds energy */
+  --primary-accent-hover: #7d6ef0; /* Lighter purple */
+  --secondary-accent: #00cec9;     /* Teal - fresh contrast */
+  --accent-blue: #3498db;          /* Clean blue */
+  --accent-gold: #f1c40f;          /* Warm highlight */
 
 
 

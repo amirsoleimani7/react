@@ -12,8 +12,9 @@ function form_check(name, author, number){
 
 
 function AddBook(){
-    
+        
     const handle = useGlobalContext();
+    
     
     const handleSubmit = (e) => {
         e.preventDefault(); 
@@ -26,6 +27,8 @@ function AddBook(){
         const number = formData.get('bookNumber');
         
         if (form_check(name,author,number)){
+            // need to add here
+            handle.add_book(name,author, number);
             alert(`u added the book : ${name}`);    
         }
 
