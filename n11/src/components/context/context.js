@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 
 const AppContext = React.createContext();
 
@@ -10,8 +10,7 @@ const AppProvider = ({children}) => {
     const handle_page_index = (page) => {
         setPageIndex(page);
     }
-    
-    
+
     // adding book stuff 
     const [books, setBook] = useState([])
     
@@ -35,13 +34,22 @@ const AppProvider = ({children}) => {
         alert(`u added the book : ${new_book.bookName}`);    
     }
 
-
+    // deleting books
     const delete_book = (book_number) => {        
         const list_with_deleted = books.filter(x => x.bookNumber !== book_number);
         setBook(list_with_deleted);
     }
 
-    
+    // saving in localstorage
+    useEffect(() => {
+        if (books.length !== 0){
+            localStorage.setItem('books',JSON.stringify(books));
+        }
+        else{
+            console.log(`we have refreshed and saved data loaded`);
+            setBook(JSON.parse(localStorage.getItem('books')));
+        }
+    },[books]);
 
     return <AppContext.Provider value={{pageIndex, books, add_book, handle_page_index,delete_book}}>{children}</AppContext.Provider>
 }
