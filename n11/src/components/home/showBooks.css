@@ -90,16 +90,28 @@ indicator styling
 table cells styling 
 ==============================
 */
-.ShowBooks tr:nth-child(off) {
+.ShowBooks tr{
+  transition: all 300ms ease;  
+}
+
+.ShowBooks tr:nth-child(odd) {
   background-color: var(--zebra-even);
+}
+
+.ShowBooks tr:nth-child(odd):hover{
+    background-color: #515c8d;
 }
 
 .ShowBooks tr:nth-child(even) {
   background-color: var(--zebra-odd);
 }
+.ShowBooks tr:nth-child(even):hover{
+  background-color:  #2b345f;  
+}
 
 thead tr {
   background-color: var(--zebra-odd);
+  transition: all 500ms ease;
 }
 
 td {
@@ -110,6 +122,9 @@ th,
 td {
   border: none;
   text-align: center;
+}
+
+tr:hover{
 }
 
 /* 
