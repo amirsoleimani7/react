@@ -25,7 +25,8 @@
 }
 
 .header {
-  
+  top: 0px;
+  position: sticky;
 }
 
 .info {
@@ -33,7 +34,6 @@
   justify-content: space-between;
   align-items: center;
   background-color: var(--sidebar-color);
-  position: relative;
   padding: 0rem 1rem;
 }
 
