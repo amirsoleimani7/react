@@ -35,22 +35,20 @@ const AppProvider = ({children}) => {
         localStorage.setItem('books',JSON.stringify(updated_list));    
     }
 
-
     // deleting books
-    const delete_book = (book_number) => {        
-        const list_with_deleted = books.filter(x => x.bookNumber !== book_number);
-        setBook(list_with_deleted);
-        localStorage.setItem('books',JSON.stringify(list_with_deleted));    
+    const delete_book = (book_number, is_all) => {     
+        if (is_all){
+            setBook(books.splice(0, books.length));
+            localStorage.setItem('books',JSON.stringify(books.splice(0, books.length)));    
+        }   
+        else{
+            const list_with_deleted = books.filter(x => x.bookNumber !== book_number);
+            setBook(list_with_deleted);
+            localStorage.setItem('books',JSON.stringify(list_with_deleted));    
+        }
     }
 
-    // saving in localstorage
-    // useEffect(() => {
-    //     setBook(JSON.parse(localStorage.getItem('books')));        
-    // },[books]);
     
-
-
-
     return <AppContext.Provider value={{pageIndex, books, add_book, handle_page_index,delete_book}}>{children}</AppContext.Provider>
 }
 

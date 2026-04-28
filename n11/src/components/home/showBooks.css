@@ -11,7 +11,6 @@
   background-color: var(--sidebar-color);
   height: calc(100vh - 2.4 * var(--main-padding));
   overflow-y: scroll;
-  
 }
 
 .container.close {
@@ -23,6 +22,11 @@
   color: white;
   font-size: 24px;
   margin-top: 2rem;
+}
+
+.delete-all {
+  background-color: red;
+
 }
 
 .ShowBooks {
@@ -42,6 +46,8 @@
   align-items: center;
   background-color: var(--sidebar-color);
   padding: 0rem 1rem;
+
+
 }
 
 .title-header {

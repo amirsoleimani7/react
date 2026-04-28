@@ -11,13 +11,12 @@ function ShowBooks() {
   const handleDelete = (e) => {      
     for (let i = 0; i < handle.books.length; ++i){
       if (handle.books[i].bookNumber === e.currentTarget.getAttribute('book-no')){
-        console.log(`book name of the matched book is: ${handle.books[i].bookName}`);
-        handle.delete_book(e.currentTarget.getAttribute('book-no'));
+        return handle.delete_book(e.currentTarget.getAttribute('book-no'), false);
       }
     }
     console.log(`no matchs were found :(`);
   }
-
+  
   return (
     <>
       <div className={`container ${handle.pageIndex === "home" ? "" : "close"}`}>
@@ -33,8 +32,9 @@ function ShowBooks() {
               <p className="number">تعداد کتاب ها {handle.books.length} تا است</p>
             </div>
         </div>
+
       <table className="ShowBooks">
-        {" "}
+       
         <thead className="header">
           <tr>
             <th>شماره</th>
@@ -43,9 +43,11 @@ function ShowBooks() {
             <th>حذف</th>
           </tr>
         </thead>
+
+        
         <tbody>
           {
-            handle.books.map((book,index) => {
+            JSON.parse(localStorage.getItem('books')).map((book,index) => {
                 const book_name = book.bookName;
                 const book_auhtor = book.bookAuthor;
                 const book_number = book.bookNumber;
@@ -60,12 +62,13 @@ function ShowBooks() {
                 )
             })
           }
-          
         </tbody>
+          <button className="delete-all" onClick={()=> {handle.delete_book(-1,true)}}>Delete All</button>
       </table>
       {
         handle.books.length === 0 ?<div className="empty">کتابی در کتابخانه نیست.</div> :  <></>
       }
+
       </div>
     </>
   );
