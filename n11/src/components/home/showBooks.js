@@ -29,7 +29,7 @@ function ShowBooks() {
 
             <div className="active-records">
               <div className="indicator"></div>
-              <p className="number">تعداد کتاب ها {handle.books.length} تا است</p>
+              <p className="number">تعداد کتاب ها {JSON.parse(localStorage.getItem('books')).length} تا است</p>
             </div>
         </div>
 
@@ -66,7 +66,7 @@ function ShowBooks() {
           <button className="delete-all" onClick={()=> {handle.delete_book(-1,true)}}>Delete All</button>
       </table>
       {
-        handle.books.length === 0 ?<div className="empty">کتابی در کتابخانه نیست.</div> :  <></>
+        JSON.parse(localStorage.getItem('books')).length === 0 ?<div className="empty">کتابی در کتابخانه نیست.</div> :  <></>
       }
 
       </div>

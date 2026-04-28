@@ -37,9 +37,9 @@ const AppProvider = ({children}) => {
 
     // deleting books
     const delete_book = (book_number, is_all) => {     
-        if (is_all){
-            setBook(books.splice(0, books.length));
-            localStorage.setItem('books',JSON.stringify(books.splice(0, books.length)));    
+        if (is_all){         
+            setBook([]);
+            localStorage.setItem('books',JSON.stringify([]));    
         }   
         else{
             const list_with_deleted = books.filter(x => x.bookNumber !== book_number);
