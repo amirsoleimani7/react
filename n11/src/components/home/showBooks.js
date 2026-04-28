@@ -40,7 +40,10 @@ function ShowBooks() {
             <th>شماره</th>
             <th>نام</th>
             <th>نویسنده</th>
-            <th>حذف</th>
+            <th>
+              حذف
+            <button className="delete-all delete" onClick={()=> {handle.delete_book(-1,true)}}>Delete All</button>
+            </th>
           </tr>
         </thead>
 
@@ -53,7 +56,7 @@ function ShowBooks() {
                 const book_number = book.bookNumber;
                 
                 return (
-                <tr key={index}>
+                <tr className="item" key={index}>
                   <td>{book_number}</td>
                   <td>{book_name}</td>
                   <td>{book_auhtor}</td>
@@ -63,7 +66,6 @@ function ShowBooks() {
             })
           }
         </tbody>
-          <button className="delete-all" onClick={()=> {handle.delete_book(-1,true)}}>Delete All</button>
       </table>
       {
         JSON.parse(localStorage.getItem('books')).length === 0 ?<div className="empty">کتابی در کتابخانه نیست.</div> :  <></>
