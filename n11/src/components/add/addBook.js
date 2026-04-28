@@ -1,6 +1,7 @@
 import React from "react";
 import {useGlobalContext} from "../context/context"
 import "./addBook.css"
+import Recive from "../recive/Recive";
 
 function form_check(name, author, number){
     if (name === "" || author === "" || number === ""){
@@ -33,6 +34,7 @@ function AddBook(){
 
         // cleaning up the fields
         e.target.reset();
+
     }
     
 

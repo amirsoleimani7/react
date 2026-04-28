@@ -4,6 +4,7 @@ import { trash } from "react-icons-kit/feather/trash";
 import Sidebar from "./components/sidebar/Sidebar";
 import AddBook from "./components/add/addBook";
 import ShowBooks from "./components/home/showBooks";
+import Recive from "./components/recive/Recive";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
       <Sidebar />
       <ShowBooks />
       <AddBook />
+      
     </div>
   );
 }

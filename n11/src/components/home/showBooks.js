@@ -2,6 +2,7 @@ import React , {useEffect, useState} from "react";
 import { FaTrash, FaTrashAlt } from 'react-icons/fa';
 import "./showBooks.css"
 import {useGlobalContext} from "../context/context"
+import Recive from "../recive/Recive";
 
 
 function ShowBooks() {
@@ -72,6 +73,7 @@ function ShowBooks() {
       }
 
       </div>
+      <Recive books={handle.books}/>
     </>
   );
 }
