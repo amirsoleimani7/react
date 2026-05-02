@@ -68,10 +68,11 @@ function ShowBooks() {
           }
         </tbody>
       </table>
+      
       {
         JSON.parse(localStorage.getItem('books')).length === 0 ?<div className="empty">کتابی در کتابخانه نیست.</div> :  <></>
       }
-
+      
       </div>
       <Recive books={handle.books}/>
     </>

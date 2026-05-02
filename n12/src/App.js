@@ -2,11 +2,11 @@ import { use, useEffect, useState } from "react";
 
 function App() {
   const [data, setData] = useState({
-    width: "0px",
-    height: "0px",
-    transparency: "0px",
-    color_exp: "0px",
-    color: "white",
+    width: "-10px",
+    height: "-10px",
+    transparency: "10px",
+    color_exp: "10px",
+    color: "black",
   });
   
   const [box, setBox] = useState(`${data.width} ${data.height} ${data.transparency} ${data.color_exp} ${data.color}`);
@@ -96,12 +96,13 @@ function App() {
       </div>
       <div className="outpot">
         <div className="box" style={{boxShadow:box}}>
-          <p 
-          >
+          <p>
+
             {
-              `box-shadow : ${data.width}px ${data.height}px ${data.transparency}px ${data.color_exp}px ${data.color}`
+              `box-shadow : ${data.width} ${data.height} ${data.transparency} ${data.color_exp} ${data.color}`
             }
-          </p>
+            
+          </p>          
         </div>
       </div>
     </div>

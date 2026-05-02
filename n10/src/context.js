@@ -5,6 +5,7 @@ const AppContext = React.createContext();
 
 
 const AppProvider = ({children}) => {
+
     const [open, setOpen] = useState(false);
 
     const openSidebar = () => {
