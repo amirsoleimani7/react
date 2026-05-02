@@ -6,6 +6,7 @@
   outline: none;
   box-sizing: border-box;
 }
+
 body {
   direction: rtl;
   font-family: 'vazir' !important;
@@ -28,6 +29,7 @@ main{
 .title{
   text-align: center;
   position: relative;
+  margin-bottom: 2rem;
 }
 
 .underline{
@@ -55,6 +57,23 @@ main{
   box-shadow:0 0 10px rgba(117,117,117,.2);
   padding: 20px;
 }
+
+.btn-contaienr {
+  display: flex;
+  width: 100%;
+  justify-content: space-around;
+  gap: 1rem;
+}
+
+.btn-contaienr button {
+  flex: 1;
+  border: none;
+  background-color: #777;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 
 .photo{
   width: 100%;

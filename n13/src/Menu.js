@@ -6,6 +6,7 @@ function Menu({items}) {
                {
                     items.map((item) => {
                          const {id,title,price,img,desc} = item;
+                         
                          return (
                               <section className="menu-item">
                                    <img src={img} alt={title} className="photo" />
