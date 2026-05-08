@@ -1,20 +1,43 @@
 @import url("../index.css");
 
 .header {
+  /* background-color: #502124; */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 40px;
+  transition: all 200ms ease;
+}
+
+.header > *:not(.header-text) {
   border: 1px solid #ff995d;
   border-radius: var(--main-border-radius);
-  background-color: #502124;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 30%;
+  padding: 0.5rem;
+  transition: all 200ms ease;
+}
+
+.header > *:not(.header-text):hover {
+  cursor: pointer;
+  box-shadow: 0px 0px 5px 2px #ff995d;
 }
 
 .header-text {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 18px;
   color: #cb9d97;
+  font-weight: 600;
   background: linear-gradient(90deg, #cb9d97, #ffca8b);
   background-clip: text;
-  
+}
+
+.close-btn {
+  background-color: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #cb9d97;
+}
+
+.close-btn:hover {
+  cursor: pointer;
+  transform: rotate(90deg);
 }

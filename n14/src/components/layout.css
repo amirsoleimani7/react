@@ -10,3 +10,7 @@
     box-shadow: var(--main-showdow-box);
     padding: var(--main-padding);
 }
+
+.main-section:hover{
+    
+}
