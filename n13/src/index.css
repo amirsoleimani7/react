@@ -101,7 +101,7 @@ main{
   margin: 50px 0;
 }
 
-.btn-container button{
+.btn-contaienr button{
   margin: 0 10px;
   border: none;
   width: 100px;
@@ -111,9 +111,10 @@ main{
   font-size: 16px;
 }
 
-.btn-container button:hover{
+.btn-contaienr button:hover{
   background: rgb(243, 243, 243);
 }
+
 
 @media screen and (max-width : 992px){
   main{

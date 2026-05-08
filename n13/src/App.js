@@ -25,11 +25,17 @@ function App() {
 
   const [unique_cats , setUnique] = useState();
   
+  
   const filteredItems = (category) => {
-    console.log(`cat selected is : ${category}`)
-    const new_items = items.filter((item) => item.category === category);
-    
-    setMenuItems(new_items);  
+    if (category === 'همه'){  
+      const new_items = items;
+      setMenuItems(new_items);
+    }
+
+    else {
+      const new_items = items.filter((item) => item.category === category);
+      setMenuItems(new_items);  
+    }    
      
   }
 

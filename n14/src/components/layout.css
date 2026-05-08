@@ -1,0 +1,12 @@
+@import url("../index.css");
+
+.main-section {
+
+    background: var(--main-color);
+    width: 400px;
+    height: 500px;
+    border-radius: var(--main-border-radius);
+    border: var(--main-border);
+    box-shadow: var(--main-showdow-box);
+    padding: var(--main-padding);
+}
