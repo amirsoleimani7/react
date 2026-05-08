@@ -1,11 +1,11 @@
 import Layout from "./components/Layout";
-
+import Header from "./components/Header";
 
 function App() {
   return (
     <>
       <Layout>
-        <div className="test">smile</div>        
+             <Header></Header> 
       </Layout>          
     </>
   );

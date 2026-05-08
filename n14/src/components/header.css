@@ -1,6 +1,20 @@
 @import url("../index.css");
 
-.header{
-    border: ;
+.header {
+  border: 1px solid #ff995d;
+  border-radius: var(--main-border-radius);
+  background-color: #502124;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30%;
 }
 
+.header-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #cb9d97;
+  background: linear-gradient(90deg, #cb9d97, #ffca8b);
+  background-clip: text;
+  
+}
