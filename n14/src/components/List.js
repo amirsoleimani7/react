@@ -39,6 +39,7 @@ function List() {
             placeholder=" "
           />
           <label className="placeholer">your task</label>
+          <div className="border-mask"></div>
         </div>
         <button className="add" type="submit">
           <p>Add</p>
