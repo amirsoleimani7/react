@@ -7,6 +7,8 @@ TODO : remove one section of the input-con
 .container {
   padding: 0.5rem 0rem;
   margin: 1rem 0rem;
+  display: flex;
+  flex-direction: column;
 }
 
 .add-section {
@@ -103,4 +105,20 @@ input:-webkit-autofill:active {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+
+.sep {
+    margin: 0rem auto;
+    width: 70%;
+    height: 1px;
+    background-color: #ff995d;
+    margin-top: 2rem;
+    border: none;
+    outline: 1px solid #ff995d;
+   mask: linear-gradient(90deg, 
+    transparent 0%, 
+    black 10%, 
+    black 90%, 
+    transparent 100%);
 }
