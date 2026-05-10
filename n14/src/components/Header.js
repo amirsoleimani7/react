@@ -1,8 +1,6 @@
 import React from "react";
-import {FaTimes, FaWindowClose} from "react-icons/fa"
+import {FaTimes} from "react-icons/fa"
 import "./header.css"
-
-
 
 function Header(){    
     return (

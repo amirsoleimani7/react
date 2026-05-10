@@ -1,9 +1,48 @@
-import React from "react";
+import React, { useState } from "react";
+import { IoIosAdd } from "react-icons/io";
+
+import "./list.css"
+
 
 function List() {
+    
+    const [formData, setFormdata] = useState({
+        task:"",
+    })
+    
+    const handleChange = (e) => {
+        const {task , value} = e.target;
+        setFormdata(prev => ({
+            ...prev,
+            task :value,
+        }))
+    }
+    
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        const current_task = formData.task;
+        
+        if (current_task.length === 0){
+            console.log(`task is empty!`);
+        }
+        else{
+            console.log(`current task is : ${current_task}`); 
+        }
+    }  
+    
     return (
-        <>
-        </>
+        <div className="container">
+            <form action="" className="add-section" onSubmit={handleSubmit}>
+                <input
+                value={FormData.task} 
+                onChange={handleChange}
+                name="task"
+                type="text"
+                placeholder="what to add..."/>
+                <button className="add" type="submit"><IoIosAdd size={25}/></button>
+            </form>
+            <div className="sep"></div>
+        </div>
     )
 }
 
