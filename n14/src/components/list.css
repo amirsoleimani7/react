@@ -129,8 +129,9 @@ input:-webkit-autofill:active {
   margin-top: 2rem;
   gap: 0.4rem;
   max-height: 320px;
-  overflow-y: clip;
+  overflow-y: scroll;
   scrollbar-width: none;
+  padding: 0rem .1rem;
 }
 
 .scroll-container::-webkit-scrollbar {
@@ -200,7 +201,7 @@ input:-webkit-autofill:active {
   background-color: rgb(255, 49, 49);
 }
 
-.done {
+.revert{
   background-color: lightgreen;
 }
 

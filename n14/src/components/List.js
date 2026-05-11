@@ -117,7 +117,7 @@ function List() {
                 <button
                   onClick={handle_is_done}
                   data-query={data.task}
-                  className="done"
+                  className={`done ${data.is_done ? "revert" : ""}`}
                 >
                   {data.is_done === true ? <MdUndo /> : <MdDone />}
                 </button>
