@@ -1,4 +1,4 @@
-import React, { useReducer, useState } from "react";
+import React, { useEffect, useReducer, useState } from "react";
 import { IoMdAdd } from "react-icons/io";
 import { MdDone, MdDelete, MdUndo, MdBackHand } from "react-icons/md";
 import toast, { Toaster } from "react-hot-toast";
@@ -13,7 +13,9 @@ function List() {
     }
   };
 
-  const [datalist, setDatalist] = useState([]);
+  const [datalist, setDatalist] = useState(
+    JSON.parse(localStorage.getItem("tasks")),
+  );
 
   console.log(datalist);
 
@@ -67,7 +69,14 @@ function List() {
         item.task === query ? { ...item, ["is_done"]: !item.is_done } : item,
       ),
     );
+    setDatalist((prevItems) =>
+      [...prevItems].sort((a, b) => b.is_done - a.is_done),
+    );
   };
+  
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(datalist));
+  }, [datalist]);
 
   return (
     <div className="container">
