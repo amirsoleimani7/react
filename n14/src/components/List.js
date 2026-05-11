@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { IoMdAdd } from "react-icons/io";
-import { MdDone, MdDelete, MdUndo } from "react-icons/md";
+import { MdDone, MdDelete, MdUndo, MdBackHand } from "react-icons/md";
 import toast, { Toaster } from "react-hot-toast";
 import "./list.css";
+import { queries } from "@testing-library/react";
 
 function List() {
   const notif = (is_error, text) => {
@@ -14,6 +15,8 @@ function List() {
   };
 
   const [datalist, setDatalist] = useState([]);
+
+  console.log(datalist);
 
   const [formData, setFormdata] = useState({
     task: "",
@@ -54,7 +57,15 @@ function List() {
     setDatalist(new_list);
   };
 
-  const handle_is_done = () => {};
+  const handle_is_done = (e) => {
+    const { query } = e.currentTarget.dataset;
+    console.log(`query is : ${query}`);
+    setDatalist((prev) =>
+      prev.map((item) =>
+        item.task === query ? { ...item, ["is_done"]: !item.is_done } : item,
+      ),
+    );
+  };
 
   return (
     <div className="container">
@@ -82,7 +93,7 @@ function List() {
       <div className="items-list">
         {datalist.map((data, index) => {
           return (
-            <div className="item">
+            <div className={`item ${data.is_done === true ? "done-item" : ""}`}>
               <p className="desc"> {data.task}</p>
               <div className="btns">
                 <button
@@ -92,8 +103,12 @@ function List() {
                 >
                   <MdDelete />{" "}
                 </button>
-                <button onClick={handle_is_done} className="done">
-                  <MdDone />{" "}
+                <button
+                  onClick={handle_is_done}
+                  data-query={data.task}
+                  className="done"
+                >
+                  {data.is_done === true ? <MdUndo /> : <MdDone />}
                 </button>
               </div>
             </div>

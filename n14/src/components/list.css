@@ -203,3 +203,8 @@ input:-webkit-autofill:active {
 .done {
   background-color: lightgreen;
 }
+
+.done-item {
+  background-color: lightgreen;
+  color: black;
+}
