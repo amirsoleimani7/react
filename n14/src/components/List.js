@@ -1,23 +1,18 @@
 import React, { useState } from "react";
 import { IoMdAdd } from "react-icons/io";
 import { MdDone, MdDelete, MdUndo } from "react-icons/md";
-import toast, { Toaster } from 'react-hot-toast';
+import toast, { Toaster } from "react-hot-toast";
 import "./list.css";
 
-
-
-
-
-
-
 function List() {
-  
-  const success_notification = () => {
-    toast.success("task added");
+  const notif = (is_error, text) => {
+    if (is_error) {
+      toast.error(text);
+    } else {
+      toast.success(text);
+    }
   };
-  
-  
-  
+
   const [datalist, setDatalist] = useState([]);
 
   const [formData, setFormdata] = useState({
@@ -45,23 +40,21 @@ function List() {
       };
 
       setDatalist((prev) => [...prev, new_task]);
-      success_notification();
+      notif(false,'Task Added!');
     }
-    
   };
 
   const handle_delete = (e) => {
     const { curDel } = e.currentTarget.dataset;
     const new_list = datalist.filter((data) => data.task !== curDel);
     setDatalist(new_list);
-    
   };
 
   const handle_is_done = () => {};
 
   return (
     <div className="container">
-      <Toaster/>
+      <Toaster />
       <form action="" className="add-section" onSubmit={handleSubmit}>
         <div className="input-con">
           <input
