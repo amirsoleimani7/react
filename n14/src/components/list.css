@@ -130,7 +130,7 @@ input:-webkit-autofill:active {
   gap: 0.4rem;
   max-height: 320px;
   overflow-y: clip;
-  scrollbar-width:none;
+  scrollbar-width: none;
 }
 
 .scroll-container::-webkit-scrollbar {
@@ -151,8 +151,8 @@ input:-webkit-autofill:active {
   border: 1px solid #ff995d;
 }
 
-.item:first-child{
-  margin-top: .5rem;
+.item:first-child {
+  margin-top: 0.5rem;
 }
 
 .item:hover {
@@ -185,4 +185,17 @@ input:-webkit-autofill:active {
 .btns button:hover {
   cursor: pointer;
   scale: 1.05;
+}
+
+.btns button:active {
+  scale: 1.1;
+}
+
+/* buttons styling  */
+.delete {
+  background-color: rgb(255, 49, 49);
+}
+
+.done {
+  background-color: lightgreen;
 }

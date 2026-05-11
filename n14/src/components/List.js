@@ -5,6 +5,8 @@ import { MdDone, MdDelete, MdUndo } from "react-icons/md";
 import "./list.css";
 
 function List() {
+  const [datalist, setDatalist] = useState([]);
+
   const [formData, setFormdata] = useState({
     task: "",
   });
@@ -24,9 +26,24 @@ function List() {
     if (current_task.length === 0) {
       console.log(`task is empty!`);
     } else {
-      console.log(`current task is : ${current_task}`);
+      const new_task = {
+        task: current_task,
+        is_done: false,
+      };
+
+      setDatalist((prev) => [...prev, new_task]);
     }
   };
+
+  const handle_delete = (e) => {
+    const {curDel} = e.currentTarget.dataset;
+    
+    // const found_item = datalist.find(data => data.task === "")  
+  }
+
+  const handle_is_done = () => {
+    
+  }
 
   return (
     <div className="container">
@@ -51,95 +68,21 @@ function List() {
       </form>
       <div className="sep"></div>
       <div className="items-list">
-        <div className="item">
-          <p className="desc">the task</p>
-          <div className="btns">
-            <button className="delete">
-              <MdDelete />{" "}
-            </button>
-            <button className="done">
-              <MdDone />{" "}
-            </button>
-          </div>
-        </div>
-                <div className="item">
-          <p className="desc">the task</p>
-          <div className="btns">
-            <button className="delete">
-              <MdDelete />{" "}
-            </button>
-            <button className="done">
-              <MdDone />{" "}
-            </button>
-          </div>
-        </div>
-        <div className="item">
-          <p className="desc">the task</p>
-          <div className="btns">
-            <button className="delete">
-              <MdDelete />{" "}
-            </button>
-            <button className="done">
-              <MdDone />{" "}
-            </button>
-          </div>
-        </div>
-        <div className="item">
-          <p className="desc">the task</p>
-          <div className="btns">
-            <button className="delete">
-              <MdDelete />{" "}
-            </button>
-            <button className="done">
-              <MdDone />{" "}
-            </button>
-          </div>
-        </div>
-        <div className="item">
-          <p className="desc">the task</p>
-          <div className="btns">
-            <button className="delete">
-              <MdDelete />{" "}
-            </button>
-            <button className="done">
-              <MdDone />{" "}
-            </button>
-          </div>
-        </div>
-        <div className="item">
-          <p className="desc">the task</p>
-          <div className="btns">
-            <button className="delete">
-              <MdDelete />{" "}
-            </button>
-            <button className="done">
-              <MdDone />{" "}
-            </button>
-          </div>
-        </div>
-        <div className="item">
-          <p className="desc">the task</p>
-          <div className="btns">
-            <button className="delete">
-              <MdDelete />{" "}
-            </button>
-            <button className="done">
-              <MdDone />{" "}
-            </button>
-          </div>
-        </div>
-        <div className="item">
-          <p className="desc">the task</p>
-          <div className="btns">
-            <button className="delete">
-              <MdDelete />{" "}
-            </button>
-            <button className="done">
-              <MdDone />{" "}
-            </button>
-          </div>
-        </div>
-
+        {datalist.map((data, index) => {
+          return(
+          <div className="item">
+            <p className="desc"> {data.task}</p>
+            <div className="btns">
+              <button onClick={handle_delete} data-cur-del={data.task} className="delete">
+                <MdDelete />{" "}
+              </button>
+              <button onClick={handle_is_done} className="done">
+                <MdDone />{" "}
+              </button>
+            </div>
+          </div>)
+        })}
+        
       </div>
     </div>
   );
