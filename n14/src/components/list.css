@@ -203,6 +203,8 @@ input:-webkit-autofill:active {
 
 .revert{
   background-color: lightgreen;
+  text-decoration: line-through;
+  text-decoration-color: red;
 }
 
 .done-item {

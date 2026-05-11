@@ -105,7 +105,7 @@ function List() {
         {datalist.map((data, index) => {
           return (
             <div className={`item ${data.is_done === true ? "done-item" : ""}`}>
-              <p className="desc"> {data.task}</p>
+              <p className={`desc ${data.is_done ? "revert" : ""}`}> {data.task}</p>
               <div className="btns">
                 <button
                   onClick={handle_delete}
