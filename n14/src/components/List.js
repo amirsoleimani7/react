@@ -1,9 +1,8 @@
-import React, { useState } from "react";
+import React, { useReducer, useState } from "react";
 import { IoMdAdd } from "react-icons/io";
 import { MdDone, MdDelete, MdUndo, MdBackHand } from "react-icons/md";
 import toast, { Toaster } from "react-hot-toast";
 import "./list.css";
-import { queries } from "@testing-library/react";
 
 function List() {
   const notif = (is_error, text) => {
@@ -54,7 +53,10 @@ function List() {
   const handle_delete = (e) => {
     const { curDel } = e.currentTarget.dataset;
     const new_list = datalist.filter((data) => data.task !== curDel);
-    setDatalist(new_list);
+    let useres = window.confirm("are u sure?");
+    if (useres) {
+      setDatalist(new_list);
+    }
   };
 
   const handle_is_done = (e) => {
