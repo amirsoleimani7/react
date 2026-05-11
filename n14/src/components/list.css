@@ -163,6 +163,10 @@ input:-webkit-autofill:active {
 
 .item p {
   margin-left: 0.5rem;
+  text-overflow: ellipsis;
+  max-width: 300px;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 .btns {

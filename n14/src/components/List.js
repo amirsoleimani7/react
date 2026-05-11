@@ -32,15 +32,19 @@ function List() {
     const current_task = formData.task;
 
     if (current_task.length === 0) {
-      console.log(`task is empty!`);
+      notif(true, "Empty!");
     } else {
       const new_task = {
         task: current_task,
         is_done: false,
       };
 
-      setDatalist((prev) => [...prev, new_task]);
-      notif(false,'Task Added!');
+      if (datalist.find((data) => data.task === new_task.task) === undefined) {
+        setDatalist((prev) => [...prev, new_task]);
+        notif(false, "Task Added!");
+      } else {
+        notif(true, "Duplicate!");
+      }
     }
   };
 
