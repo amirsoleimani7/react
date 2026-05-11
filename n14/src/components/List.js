@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { IoIosAdd } from "react-icons/io";
+import { IoMdAdd } from "react-icons/io";
+import { MdDone, MdDelete, MdUndo } from "react-icons/md";
 
 import "./list.css";
 
@@ -44,11 +45,102 @@ function List() {
         <button className="add" type="submit">
           <p>Add</p>
           <div className="icon">
-            <IoIosAdd size={25} />
+            <IoMdAdd size={25} />
           </div>
         </button>
       </form>
       <div className="sep"></div>
+      <div className="items-list">
+        <div className="item">
+          <p className="desc">the task</p>
+          <div className="btns">
+            <button className="delete">
+              <MdDelete />{" "}
+            </button>
+            <button className="done">
+              <MdDone />{" "}
+            </button>
+          </div>
+        </div>
+                <div className="item">
+          <p className="desc">the task</p>
+          <div className="btns">
+            <button className="delete">
+              <MdDelete />{" "}
+            </button>
+            <button className="done">
+              <MdDone />{" "}
+            </button>
+          </div>
+        </div>
+        <div className="item">
+          <p className="desc">the task</p>
+          <div className="btns">
+            <button className="delete">
+              <MdDelete />{" "}
+            </button>
+            <button className="done">
+              <MdDone />{" "}
+            </button>
+          </div>
+        </div>
+        <div className="item">
+          <p className="desc">the task</p>
+          <div className="btns">
+            <button className="delete">
+              <MdDelete />{" "}
+            </button>
+            <button className="done">
+              <MdDone />{" "}
+            </button>
+          </div>
+        </div>
+        <div className="item">
+          <p className="desc">the task</p>
+          <div className="btns">
+            <button className="delete">
+              <MdDelete />{" "}
+            </button>
+            <button className="done">
+              <MdDone />{" "}
+            </button>
+          </div>
+        </div>
+        <div className="item">
+          <p className="desc">the task</p>
+          <div className="btns">
+            <button className="delete">
+              <MdDelete />{" "}
+            </button>
+            <button className="done">
+              <MdDone />{" "}
+            </button>
+          </div>
+        </div>
+        <div className="item">
+          <p className="desc">the task</p>
+          <div className="btns">
+            <button className="delete">
+              <MdDelete />{" "}
+            </button>
+            <button className="done">
+              <MdDone />{" "}
+            </button>
+          </div>
+        </div>
+        <div className="item">
+          <p className="desc">the task</p>
+          <div className="btns">
+            <button className="delete">
+              <MdDelete />{" "}
+            </button>
+            <button className="done">
+              <MdDone />{" "}
+            </button>
+          </div>
+        </div>
+
+      </div>
     </div>
   );
 }

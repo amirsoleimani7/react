@@ -5,9 +5,9 @@ function App() {
   return (
     <>
       <Layout>
-             <Header></Header> 
-            <List></List>  
-      </Layout>          
+        <Header></Header>
+        <List></List>
+      </Layout>
     </>
   );
 }
