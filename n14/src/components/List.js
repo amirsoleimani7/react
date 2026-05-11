@@ -36,9 +36,9 @@ function List() {
   };
 
   const handle_delete = (e) => {
-    const {curDel} = e.currentTarget.dataset;
-    
-    // const found_item = datalist.find(data => data.task === "")  
+    const {curDel} = e.currentTarget.dataset;  
+    const new_list = datalist.filter(data => data.task !== curDel);
+    setDatalist(new_list);        
   }
 
   const handle_is_done = () => {
