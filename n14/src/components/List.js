@@ -1,10 +1,23 @@
 import React, { useState } from "react";
 import { IoMdAdd } from "react-icons/io";
 import { MdDone, MdDelete, MdUndo } from "react-icons/md";
-
+import toast, { Toaster } from 'react-hot-toast';
 import "./list.css";
 
+
+
+
+
+
+
 function List() {
+  
+  const success_notification = () => {
+    toast.success("task added");
+  };
+  
+  
+  
   const [datalist, setDatalist] = useState([]);
 
   const [formData, setFormdata] = useState({
@@ -32,21 +45,23 @@ function List() {
       };
 
       setDatalist((prev) => [...prev, new_task]);
+      success_notification();
     }
+    
   };
 
   const handle_delete = (e) => {
-    const {curDel} = e.currentTarget.dataset;  
-    const new_list = datalist.filter(data => data.task !== curDel);
-    setDatalist(new_list);        
-  }
-
-  const handle_is_done = () => {
+    const { curDel } = e.currentTarget.dataset;
+    const new_list = datalist.filter((data) => data.task !== curDel);
+    setDatalist(new_list);
     
-  }
+  };
+
+  const handle_is_done = () => {};
 
   return (
     <div className="container">
+      <Toaster/>
       <form action="" className="add-section" onSubmit={handleSubmit}>
         <div className="input-con">
           <input
@@ -69,20 +84,24 @@ function List() {
       <div className="sep"></div>
       <div className="items-list">
         {datalist.map((data, index) => {
-          return(
-          <div className="item">
-            <p className="desc"> {data.task}</p>
-            <div className="btns">
-              <button onClick={handle_delete} data-cur-del={data.task} className="delete">
-                <MdDelete />{" "}
-              </button>
-              <button onClick={handle_is_done} className="done">
-                <MdDone />{" "}
-              </button>
+          return (
+            <div className="item">
+              <p className="desc"> {data.task}</p>
+              <div className="btns">
+                <button
+                  onClick={handle_delete}
+                  data-cur-del={data.task}
+                  className="delete"
+                >
+                  <MdDelete />{" "}
+                </button>
+                <button onClick={handle_is_done} className="done">
+                  <MdDone />{" "}
+                </button>
+              </div>
             </div>
-          </div>)
+          );
         })}
-        
       </div>
     </div>
   );
