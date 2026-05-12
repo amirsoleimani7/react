@@ -1,5 +1,4 @@
 import FileUpload from './components/FileUpload';
-import logo from './logo.svg';
 
 function App() {
   return (
