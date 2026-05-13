@@ -7,8 +7,8 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Content />} />
-        <Route path="/gallery" element={<ShowData />} />
+        <Route path="/" element={<ShowData />} />
+        <Route path="/gallery" element={<Content />} />
       </Routes>
     </BrowserRouter>
   );
