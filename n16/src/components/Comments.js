@@ -1,10 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import people from "../data.js";
 import { FaChevronRight, FaChevronLeft } from "react-icons/fa";
+import { FaPeoplePulling } from "react-icons/fa6";
 
-
-// for index bounds 
-function check_index(first, last, current_num, operator) {
+// for index bounds
+const check_index = (first, last, current_num, operator) => {
   if (operator === "remove") {
     if (current_num - 1 < first) {
       return last;
@@ -12,6 +12,7 @@ function check_index(first, last, current_num, operator) {
       return current_num - 1;
     }
   }
+
   if (operator === "add") {
     if (current_num + 1 > last) {
       return first;
@@ -19,46 +20,67 @@ function check_index(first, last, current_num, operator) {
       return current_num + 1;
     }
   }
-}
-
+};
 
 function Comments() {
-  const [index, setIndex] = useState(0);
-  console.log(`index is : ${index}`);
+  const [index, setIndex] = useState(1);
+  const [current_person, setCurrentPerson] = useState({});
 
-  const [test_person, settestPerson] = useState({
-    image: "./images/1.jpg",
-    name: "Romano Ranieri",
-    title: "Construction Engineer",
-    quote:
-      "Lorem Ipsum is dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
-  });
+  useEffect(() => {
+    const next_p = people.find((o) => o.id === index);
+    setCurrentPerson(next_p);
+  }, [index]);
 
+  setTimeout(() => {
+    setIndex(
+      check_index(
+        Math.min(...people.map((p) => p.id)),
+        Math.max(...people.map((p) => p.id)),
+        index,
+        "add",
+      )
+    );
+  }, 1000);
+  
   return (
     <div className="w-full h-[100%] rounded-lg bg-slate-600 border-cyan-400 border-[1px]">
       <div className="flex items-center justify-center p-[1rem]">
         <button
           className="h-[20px] hover:cursor-pointer duration-200 ease-in-out hover:scale-[1.3]"
           onClick={() => {
-            setIndex(check_index(1, 3, index, "remove"));
+            setIndex(
+              check_index(
+                Math.min(...people.map((p) => p.id)),
+                Math.max(...people.map((p) => p.id)),
+                index,
+                "remove",
+              ),
+            );
           }}
         >
           <FaChevronLeft />
         </button>
         <div className="text-white user-container flex items-center flex-col">
           <img
-            src={test_person.image}
-            alt={test_person.name}
-            className="rounded-[100%] w-[150px] border-cyan-600 border-[2px] aspect-square"
+            src={current_person.image}
+            alt={current_person.name}
+            className="rounded-[100%] w-[150px] border-cyan-600 border-[2px] aspect-square object-cover"
           />
-          <h3 className="text-xl font-[500]">{test_person.name}</h3>
-          <p className="text-sm">{test_person.title}</p>
-          <p className="text-center mt-3">{test_person.quote}</p>
+          <h3 className="text-xl font-[500]">{current_person.name}</h3>
+          <p className="text-sm">{current_person.title}</p>
+          <p className="text-center mt-3">{current_person.quote}</p>
         </div>
         <button
           className="h-[20px] hover:cursor-pointer duration-200 ease-in-out hover:scale-[1.3]"
           onClick={() => {
-            setIndex(check_index(1, 3, index, "add"));
+            setIndex(
+              check_index(
+                Math.min(...people.map((p) => p.id)),
+                Math.max(...people.map((p) => p.id)),
+                index,
+                "add",
+              ),
+            );
           }}
         >
           <FaChevronRight />
