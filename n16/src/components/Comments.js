@@ -97,7 +97,10 @@ function Comments() {
         <div className="mb-3 dot-contaienr absolute bottom-0 left-[45%]  flex gap-2">
           {people.map((p) => {
             return (
-              <div className={`w-2 h-2 bg-white rounded-lg duration-500 transition-all ease-in-out hover:cursor-pointer ${p.id === index ? "w-5" : ""}`}>
+              <div className={`w-2 h-2 bg-white rounded-lg duration-500 transition-all ease-in-out hover:cursor-pointer ${p.id === index ? "w-5" : ""}`}
+              onClick={() => {
+                setIndex(p.id);
+              }}>
               </div>
             );
           })}
