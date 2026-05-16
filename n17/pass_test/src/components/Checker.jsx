@@ -1,34 +1,60 @@
 import React, { useEffect, useState } from "react";
 import zxcvbn from "zxcvbn";
 
-const text_gen  = (score) =>  {
-    switch(score) {
-            case 0 : return 'very weak'; 
-            case 1 : return 'weak'; 
-            case 2 : return 'fair'; 
-            case 3 : return 'strong';
-            case 4 : return 'very strong';
-            default: return 'something else';
-        }
-}
+const text_color_gen = (score) => {
+  switch (score) {
+    case 0:
+      return {
+        text: "very weak",
+        color: "red"
+      };
+    case 1:
+      return {
+        text: "weak",
+        color: "orange"
+      };
+    case 2:
+      return {
+        text: "fair",
+        color: "yellow"
+      };
+    case 3:
+      return {
+        text: "strong",
+        color: "green"
+      };
+    case 4:
+      return {
+        text: "very strong",
+        color: "lightgreen"
+      };
+    default:
+      return {
+        text: "something else",
+        color: "gray"
+      };
+  }
+};
 
 
 function Checker({ pass }) {
-    
-    const [strength ,setStrength] = useState(0);
-    const [s_text, setS_text] = useState('weak');
+  const [strength, setStrength] = useState(0);
+  const [s_text, setS_text] = useState("weak");
 
-    
-    
-    useEffect(() => {
-       setStrength(zxcvbn(pass).score); 
-        setS_text(text_gen(strength));
-    },[pass])
+  useEffect(() => {
+    setStrength(zxcvbn(pass).score);
+    setS_text(text_color_gen(strength).text);
+  }, [pass]);
 
-
-    return (
+  return (
     <>
-      <div className="ml-0 h-2 w-[10%] bg-gradient-to-r from-red-900 to-green-800  rounded-lg mt-1">
+      <div
+        className={`duration-300 ease-in-out tranisition-all ml-0 h-2 rounded-lg mt-1`}
+        style={{
+          width: `${strength * 25}%`,
+          backgroundColor : `${text_color_gen(strength).color}`
+        }}
+      >
         {" "}
       </div>
       <p className="text-sm font-bold ml-1">{s_text}</p>
