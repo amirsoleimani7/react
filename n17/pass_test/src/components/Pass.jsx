@@ -1,0 +1,35 @@
+import React, { useState } from "react";
+import { LuEyeClosed, LuEye } from "react-icons/lu";
+import Checker from "./Checker";
+
+function Pass() {
+  const [is_showen, setIsShowen] = useState(false);
+  const [password, setPassword] = useState("");
+
+  return (
+    <div>
+      <div className="w-[400px] flex justify-between items-center p-2 border-2 border-sky-500 rounded-lg">
+        <input
+          type={`${is_showen ? "password" : "text"}`}
+          name="pass"
+          onChange={(e) => {
+            setPassword(e.target.value);
+          }}
+          placeholder="something"
+          className="border-none focus:outline-none"
+        />
+        <button
+          className="rounded-3xl bg-sky-500 p-2 transition-all duration-200 ease-in-out hover:rounded-lg active:scale-105"
+          onClick={() => {
+            setIsShowen(!is_showen);
+          }}
+        >
+          {is_showen ? <LuEyeClosed /> : <LuEye />}
+        </button>
+      </div>
+      <Checker pass={password} />
+    </div>
+  );
+}
+
+export default Pass;
