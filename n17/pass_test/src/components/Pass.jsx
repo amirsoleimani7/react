@@ -8,7 +8,7 @@ function Pass() {
 
   return (
     <div>
-      <div className="w-[400px] flex justify-between items-center p-2 border-2 border-sky-500 rounded-lg">
+      <div className="w-[400px]  flex justify-between items-center p-2 border-2 border-sky-500 rounded-lg focus-within:border-spacing-4">
         <input
           type={`${is_showen ? "password" : "text"}`}
           name="pass"
@@ -16,10 +16,10 @@ function Pass() {
             setPassword(e.target.value);
           }}
           placeholder="something"
-          className="border-none focus:outline-none"
+          className="border-none focus:outline-none px-1 w-full"
         />
         <button
-          className="rounded-3xl bg-sky-500 p-2 transition-all duration-200 ease-in-out hover:rounded-lg active:scale-105"
+          className="rounded-3xl bg-sky-500 p-2 transition-all duration-200 ease-in-out hover:rounded-lg active:scale-105 "
           onClick={() => {
             setIsShowen(!is_showen);
           }}
