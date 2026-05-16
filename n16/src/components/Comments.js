@@ -44,7 +44,7 @@ function Comments() {
 
   return (
     <div className="con">
-      <div className="relative w-full  h-[350px] rounded-lg overflow-hidden bg-slate-600  border-cyan-400 border-[1px]">
+      <div className="relative w-full h-[350px] rounded-lg overflow-hidden bg-slate-600  border-cyan-400 border-[1px]">
         {people.map((p, i) => {
           return (
             <div
@@ -52,7 +52,7 @@ function Comments() {
               className={`duration-500 ease-in-out absolute top flex items-center justify-center p-[1rem] ${p.id === index ? "translate-x-[0]" : ""} ${p.id < index ? "translate-x-full" : ""} ${p.id > index ? "-translate-x-full" : ""}`}
             >
               <button
-                className="h-[20px] hover:cursor-pointer duration-200 ease-in-out hover:scale-[1.3]"
+                className="hover:cursor-pointer duration-200 ease-in-out hover:scale-[1.3] text-white bg-slate-400 rounded-[100%]  p-2 flex justify-center items-center"
                 onClick={() => {
                   setIndex(
                     check_index(
@@ -77,7 +77,7 @@ function Comments() {
                 <p className="text-center mt-3">{p.quote}</p>
               </div>
               <button
-                className="h-[20px] hover:cursor-pointer duration-200 ease-in-out hover:scale-[1.3]"
+                className="hover:cursor-pointer duration-200 ease-in-out hover:scale-[1.3] text-white bg-slate-400 rounded-[100%]  p-2 flex justify-center items-center"
                 onClick={() => {
                   setIndex(
                     check_index(
@@ -97,7 +97,7 @@ function Comments() {
         <div className="mb-3 dot-contaienr absolute bottom-0 left-[45%]  flex gap-2">
           {people.map((p) => {
             return (
-              <div className={`w-2 h-2 bg-white rounded-lg duration-500 transition-all ease-in-out ${p.id === index ? "w-5" : ""}`}>
+              <div className={`w-2 h-2 bg-white rounded-lg duration-500 transition-all ease-in-out hover:cursor-pointer ${p.id === index ? "w-5" : ""}`}>
               </div>
             );
           })}
