@@ -38,7 +38,7 @@ const text_color_gen = (score) => {
 
 
 function Checker({ pass }) {
-  const [strength, setStrength] = useState(0);
+  const [strength, setStrength] = useState();
   const [s_text, setS_text] = useState("weak");
 
   useEffect(() => {
@@ -46,6 +46,8 @@ function Checker({ pass }) {
     setS_text(text_color_gen(strength).text);
   }, [pass]);
 
+  console.log(strength);
+  
   return (
     <>
       <div
@@ -57,7 +59,9 @@ function Checker({ pass }) {
       >
         {" "}
       </div>
-      <p className="text-sm font-bold ml-1">{s_text}</p>
+      {
+        pass ? <p className="text-sm font-bold ml-1">{s_text}</p> : <p></p>
+      }
     </>
   );
 }
