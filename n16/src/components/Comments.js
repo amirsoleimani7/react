@@ -40,7 +40,7 @@ function Comments() {
         "add",
       )
     );
-  }, 1000);
+  }, 2000);
   
   return (
     <div className="w-full h-[100%] rounded-lg bg-slate-600 border-cyan-400 border-[1px]">
