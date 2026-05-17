@@ -1,10 +1,11 @@
 import Header from './components/Header';
-import logo from './logo.svg';
+import Products from './components/Products';
 
-function App() {
+function App()  {
   return (
     <div className="">
       <Header/>
+      <Products/>
     </div>
   );
 }
