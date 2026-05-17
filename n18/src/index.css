@@ -16,3 +16,12 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+@font-face {
+  font-family: iranyekan;
+  src: url("../public/fonts/iranyekan/Qs_Iranyekan.ttf");
+}
+
+@theme {
+  --font-iranyekan : iranyekan, "sans-serif"
+}
