@@ -13,12 +13,13 @@ function Products() {
   console.log(P.products);
 
   return (
-    <div className="flex flex-col flex-wrap w-full">
+
+<div className="flex flex-col flex-wrap w-full gap-4">
       <div className="flex justify-between">
         <div className="flex gap-2 items-center">
           <FaSortAmountDown />
           <p className="font-bold text-sm">مرتب سازی:</p>
-          <div className="flex gap-2 items-center *:text-gray-600 ">
+          <div className="flex gap-2 items-center *:text-gray-600 *:text-sm">
             <button>پرفروش‌ترین</button>
             <button>مرتبط‌ترین</button>
             <button>پربازدید‌ترین</button>
@@ -27,8 +28,9 @@ function Products() {
             <button>ارزان‌ترین</button>
           </div>
         </div>
-        <p>6 کالا</p>
+        <p className="text-sm text-gray-600">6 کالا</p>
       </div>
+      
       <div className="flex flex-wrap ">
         {P.products.map((p, index) => {
           return (
