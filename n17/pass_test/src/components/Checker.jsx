@@ -6,36 +6,35 @@ const text_color_gen = (score) => {
     case 0:
       return {
         text: "very weak",
-        color: "red"
+        color: "red",
       };
     case 1:
       return {
         text: "weak",
-        color: "orange"
+        color: "orange",
       };
     case 2:
       return {
         text: "fair",
-        color: "yellow"
+        color: "#FEBE10",
       };
     case 3:
       return {
         text: "strong",
-        color: "green"
+        color: "green",
       };
     case 4:
       return {
         text: "very strong",
-        color: "lightgreen"
+        color: "lightgreen",
       };
     default:
       return {
         text: "something else",
-        color: "gray"
+        color: "gray",
       };
   }
 };
-
 
 function Checker({ pass }) {
   const [strength, setStrength] = useState();
@@ -46,22 +45,27 @@ function Checker({ pass }) {
     setS_text(text_color_gen(strength).text);
   }, [pass]);
 
-  console.log(strength);
-  
   return (
     <>
       <div
         className={`duration-300 ease-in-out tranisition-all ml-0 h-2 rounded-lg mt-1`}
         style={{
           width: `${strength * 25}%`,
-          backgroundColor : `${text_color_gen(strength).color}`
+          backgroundColor: `${text_color_gen(strength).color}`,
         }}
       >
         {" "}
       </div>
-      {
-        pass ? <p className="text-sm font-bold ml-1">{s_text}</p> : <p></p>
-      }
+      {pass ? (
+        <p
+          className="text-sm font-bold ml-1"
+          style={{ color: text_color_gen(strength).color }}
+        >
+          {s_text}
+        </p>
+      ) : (
+        <p></p>
+      )}
     </>
   );
 }
