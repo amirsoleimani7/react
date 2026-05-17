@@ -9,7 +9,7 @@ function Pass() {
   return (
     
     <div>
-      <div className="w-[400px]  flex justify-between items-center p-2 border-[2px] border-sky-500 rounded-lg focus-within:border-l-[4px] duration-200 ease-in-out transition-all">
+      <div className="max-w-[400px]  flex justify-between items-center p-2 border-[2px] border-sky-500 rounded-lg focus-within:border-l-[4px] duration-200 ease-in-out transition-all">
         <input
           type={`${is_showen ? "password" : "text"}`}
           name="pass"
