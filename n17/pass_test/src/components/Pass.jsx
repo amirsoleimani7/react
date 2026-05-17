@@ -9,7 +9,7 @@ function Pass() {
   return (
     
     <div>
-      <div className="max-w-[400px]  flex justify-between items-center p-2 border-[2px] border-sky-500 rounded-lg focus-within:border-l-[4px] duration-200 ease-in-out transition-all">
+      <div className="max-w-[400px]  flex justify-between items-center p-2 border-[2px] border-gray-600 rounded-lg focus-within:border-l-[4px] focus-within:shadow-lg duration-200 ease-in-out transition-all">
         <input
           type={`${is_showen ? "password" : "text"}`}
           name="pass"
@@ -20,7 +20,7 @@ function Pass() {
           className="border-none focus:outline-none px-1 w-full"
         />
         <button
-          className="rounded-3xl bg-sky-500 p-2 transition-all duration-200 ease-in-out hover:rounded-lg active:scale-105 "
+          className="rounded-3xl bg-gray-600 p-2 transition-all duration-200 ease-in-out hover:rounded-lg active:scale-105 "
           onClick={() => {
             setIsShowen(!is_showen);
           }}
