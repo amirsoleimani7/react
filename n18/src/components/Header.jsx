@@ -1,28 +1,29 @@
 import React from "react";
 import Cart from "./Cart";
 
-
 // logos
 import { FaSearch, FaRegBell } from "react-icons/fa";
 import { MdLogin } from "react-icons/md";
 
 function Header() {
   return (
-    <div className=" flex justify-between border-b-2 shadow-sm w-full h-[80px] px-[7%] py-4">
+    <div className=" flex justify-between border-b-2 shadow-sm w-full h-[80px] px-[7%] max-2xl:px-2 py-4">
       <div className="flex w-[70%] gap-4">
-          <img src="images/header-pic.svg" className="w-[170px]" alt="" />
-          <div className="w-[40%] flex items-center gap-2 rounded-full border-2 px-2 text-gray-500">
-            <FaSearch />
-            <input
-              name="search-field"
-              type="text"
-              className="focus:outline-none w-full"
-              placeholder="جستجو"
-            />
+        <img src="images/header-pic.svg" className="w-[170px]" alt="" />
+        <div className= " w-[50%] flex h-full items-center gap-2 border-2 px-4 text-gray-500 bg-[#f0f0f1] focus-within:h-[400px] transition-all ease-in-out duration-200 focus-within:translate-y-[-5px] rounded-3xl">
+          <div className="flex items-center self-start w-full rounded-3xl  px-2 focus-within:bg-white p-2 focus-within:mt-4 duration-300 tranistion-all ease-in-out">
+              <FaSearch  className=""/>
+                <input
+                  name="search-field"
+                  type="text"
+                  className="focus:outline-none w-full bg-transparent mr-2 py-auto"
+                  placeholder="جستجو"
+                />
           </div>
+        </div>
       </div>
 
-      <div className="items-center flex gap-2">
+      <div className="items-center flex gap-2 *:cursor-pointer">
         <button className="h-full w-[40px] flex items-center justify-center rounded-l">
           <FaRegBell />
         </button>
@@ -31,7 +32,7 @@ function Header() {
           <p className="text-xs">ورود | ثبت‌نام</p>
         </button>
         <div className="border-l  border-gray-300 h-[60%]"></div>
-        <Cart/>
+        <Cart />
       </div>
     </div>
   );
