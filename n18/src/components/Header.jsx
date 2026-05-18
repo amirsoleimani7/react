@@ -10,7 +10,7 @@ function Header() {
     <div className=" flex justify-between border-b-2 shadow-sm w-full h-[80px] py-4 px-[7%] max-2xl:px-2">
       <div className="flex w-[70%] gap-4">
         <img src="images/header-pic.svg" className="w-[170px]" alt="" />
-        <div className= " w-[50%] flex h-full items-center gap-2 border-2 px-4 text-gray-500 bg-[#f0f0f1] focus-within:h-[400px] transition-all ease-in-out duration-200 focus-within:translate-y-[-5px] rounded-3xl">
+        <div className= " w-[50%] flex h-full items-center gap-2 border-2 px-4 text-gray-500 bg-[#f0f0f1] focus-within:h-[400px] transition-all ease-in-out duration-75 focus-within:translate-y-[-5px] rounded-3xl">
           <div className="flex items-center self-start w-full rounded-3xl  px-2 focus-within:bg-white p-2 focus-within:mt-4 duration-300 tranistion-all ease-in-out">
               <FaSearch  className=""/>
                 <input
