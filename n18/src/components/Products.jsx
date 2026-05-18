@@ -30,7 +30,7 @@ function Products() {
         <p className="text-sm text-gray-600">6 کالا</p>
       </div>
 
-      <div className="grid grid-cols-4 max-2xl:grid-cols-3 max-xl:grid-cols-2 max-lg:grid-cols-1 border-t">
+      <div className="grid grid-cols-4  text-sm max-2xl:grid-cols-3 max-xl:grid-cols-2 max-lg:grid-cols-1 border-t">
         {P.products.map((p, index) => {
           return (
             <div className="flex gap-4 flex-col border-l border-b p-2 transition-all duration-100 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.25)] hover:cursor-pointer">
