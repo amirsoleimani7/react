@@ -13,12 +13,11 @@ function Products() {
   console.log(P.products);
 
   return (
-
-<div className="flex flex-col flex-wrap w-full gap-4">
-      <div className="flex justify-between">
+    <div className="flex flex-col flex-wrap w-full gap-4">
+      <div className="flex justify-between mt-4">
         <div className="flex gap-2 items-center">
           <FaSortAmountDown />
-          <p className="font-bold text-sm">مرتب سازی:</p>
+          <p className="font-semibold text-sm">مرتب سازی:</p>
           <div className="flex gap-2 items-center *:text-gray-600 *:text-sm">
             <button>پرفروش‌ترین</button>
             <button>مرتبط‌ترین</button>
@@ -30,26 +29,24 @@ function Products() {
         </div>
         <p className="text-sm text-gray-600">6 کالا</p>
       </div>
-      
-      <div className="flex flex-wrap ">
+
+      <div className="grid grid-cols-4 max-2xl:grid-cols-3 max-xl:grid-cols-2 max-lg:grid-cols-1 border-t">
         {P.products.map((p, index) => {
           return (
-            <div className="w-[300px]  border p-2">
+            <div className="flex flex-col border-l border-b p-2 transition-all duration-100 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.25)] hover:cursor-pointer">
               <img
                 src={p.image}
                 alt=""
-                className="object-cover w-[200px] aspect-square "
+                className="object-cover w-[200px] self-center aspect-square "
               />
               <LimitedParagraph text={p.desc} maxLength={80} />
-              <div className="flex">
-                <p>
+              <div className="flex text-sm justify-between">
+                <p className=" rounded-2xl py-[1px] px-2 text-[10px] bg-[#fbf0e5] text-gray-600">{p.qty} تعداد در انبار</p>
+                <p className="flex-row-reverse flex items-center gap-1">
                   <FaStar className="text-yellow-400" /> {p.rating}
                 </p>
-                <p>{p.qty} تعداد در انبار</p>
               </div>
-              <div>
-                <p className="text-end">{p.price} تومان</p>
-              </div>
+              <p className="text-end text-sm">{p.price}تومان</p>
             </div>
           );
         })}
