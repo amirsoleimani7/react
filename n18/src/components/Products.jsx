@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import { FaStar, FaSortAmountDown } from "react-icons/fa";
 import { ToPersianNumber } from "topersiannumber";
 
@@ -17,14 +17,24 @@ const get_num_product = (data) => {
   return num.reduce((a, b) => a + b, 0);
 };
 
+const sort_based = (data, based_on, direction) => {
+  if (direction) {
+    return data.sort((a, b) => a[based_on] - b[based_on]);
+  } else {
+    return data.sort((a, b) => b[based_on] - a[based_on]);
+  }
+};
+
 function Products() {
   const [data, setData] = useState(P.products);
+  const [sort_option, setSortOption] = useState({
+    option: "price",
+    direction: true,
+  });
 
   useEffect(() => {
-    setData(P.products);
-  }, P.products);
-
-  console.log(data);
+    setData(sort_based(P.products, sort_option.option, sort_option.direction));
+  }, [P.products, sort_option]);
 
   return (
     <div className="flex flex-col flex-wrap w-full gap-4">
@@ -37,8 +47,26 @@ function Products() {
             <button>مرتبط‌ترین</button>
             <button>پربازدید‌ترین</button>
             <button>جدید‌ترین</button>
-            <button>ارزان‌ترین</button>
-            <button>ارزان‌ترین</button>
+            <button
+              onClick={() => {
+                setSortOption({
+                  option: "price",
+                  direction: false,
+                });
+              }}
+            >
+              ارزان‌ترین
+            </button>
+            <button
+              onClick={() => {
+                setSortOption({
+                  option: "price",
+                  direction: true,
+                });
+              }}
+            >
+              ارزان‌ترین
+            </button>
           </div>
         </div>
         <p className=" text-gray-600 text-[12px]">
@@ -46,8 +74,8 @@ function Products() {
         </p>
       </div>
 
-      <div className="grid grid-cols-4  text-sm max-2xl:grid-cols-3 max-xl:grid-cols-2 max-lg:grid-cols-1 border-t">
-        {data.map((p, index) => {
+      <div className="grid grid-cols-4 text-sm max-2xl:grid-cols-3 max-xl:grid-cols-2 max-lg:grid-cols-1 border-t">
+        {sort_based(data, sort_option, true).map((p, index) => {
           return (
             <div
               className="flex gap-4 flex-col border-l border-b p-2 transition-all duration-100 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.25)] hover:cursor-pointer"
@@ -58,13 +86,14 @@ function Products() {
                 alt=""
                 className="-z-10 object-cover scale-[80%] w-[200px] self-center aspect-square "
               />
-              <LimitedParagraph text={p.desc} maxLength={80}/>
+              <LimitedParagraph text={p.desc} maxLength={80} />
               <div className="flex text-sm justify-between">
                 <p className=" rounded-2xl py-[1px] px-2 text-[10px] bg-[#fbf0e5] text-gray-600">
                   {ToPersianNumber(p.qty)} تعداد در انبار
                 </p>
                 <p className="flex-row-reverse flex items-center gap-1 text-[12px]">
-                  <FaStar className="text-yellow-400" /> {ToPersianNumber(p.rating)}
+                  <FaStar className="text-yellow-400" />{" "}
+                  {ToPersianNumber(p.rating)}
                 </p>
               </div>
               <div className="text-end text-[12px] flex justify-end gap-1">
