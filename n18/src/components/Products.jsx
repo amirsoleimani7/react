@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { FaStar, FaSortAmountDown } from "react-icons/fa";
 import P from "../data.json";
 
@@ -9,8 +9,18 @@ const LimitedParagraph = ({ text, maxLength = 100 }) => {
   return <p>{truncated}</p>;
 };
 
+const get_num_product = (data) => {
+  // first get the list of qtys
+  const num = data.map((d) => d.qty);
+  return num.reduce((a, b) => a + b, 0);
+};
+
 function Products() {
-  console.log(P.products);
+  const [data, setData] = useState(P.products);
+
+  useEffect(() => {
+    setData(P.products);
+  }, P.products);
 
   return (
     <div className="flex flex-col flex-wrap w-full gap-4">
@@ -27,17 +37,20 @@ function Products() {
             <button>ارزان‌ترین</button>
           </div>
         </div>
-        <p className="text-sm text-gray-600">6 کالا</p>
+        <p className="text-sm text-gray-600">{get_num_product(data)} کالا</p>
       </div>
 
       <div className="grid grid-cols-4  text-sm max-2xl:grid-cols-3 max-xl:grid-cols-2 max-lg:grid-cols-1 border-t">
-        {P.products.map((p, index) => {
+        {data.map((p, index) => {
           return (
-            <div className="flex gap-4 flex-col border-l border-b p-2 transition-all duration-100 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.25)] hover:cursor-pointer">
+            <div
+              className="flex gap-4 flex-col border-l border-b p-2 transition-all duration-100 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.25)] hover:cursor-pointer"
+              key={p.id}
+            >
               <img
                 src={p.image}
                 alt=""
-                className="object-cover scale-[80%] w-[200px] self-center aspect-square "
+                className="-z-10 object-cover scale-[80%] w-[200px] self-center aspect-square "
               />
               <LimitedParagraph text={p.desc} maxLength={80} />
               <div className="flex text-sm justify-between">
@@ -48,7 +61,14 @@ function Products() {
                   <FaStar className="text-yellow-400" /> {p.rating}
                 </p>
               </div>
-              <p className="text-end text-sm justify-end">{p.price}تومان</p>
+              <div className="text-end text-sm flex justify-end gap-1">
+                <p>{p.price}</p>
+                <img
+                  src="images/toman.jpeg"
+                  alt="not found!"
+                  className="w-[15px] object-fit aspect-square"
+                />
+              </div>
             </div>
           );
         })}
