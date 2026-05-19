@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Cart from "./Cart";
 
 // logos
@@ -11,9 +11,8 @@ import { useGlobalContext } from "./Context.jsx";
 import { Link } from "react-router-dom";
 import { ToPersianNumber } from "topersiannumber";
 
-function Header() {  
+function Header() {
   const data = useGlobalContext();
-
 
   return (
     <div className="flex justify-between border-b border-[#d0d0d0] w-full h-[80px] py-4 px-[7%] max-2xl:px-2">
@@ -54,13 +53,13 @@ function Header() {
               <FiShoppingCart />
             </Link>
           </div>
-         {
-         data.cart_items.length > 1 ? <div className="absolute bg-red-600 -bottom-2 right-1 text-white w-4 flex justify-center items-center scale-75 rounded-md">              
-            {
-              ToPersianNumber(data.cart_items.length)
-            }
-          </div> : ""
-          }
+          {data.cart_items.length ? (
+            <div className="absolute bg-red-600 -bottom-2 right-1 text-white w-4 flex justify-center items-center scale-75 rounded-md">
+              {ToPersianNumber(data.cart_items.length)}
+            </div>
+          ) : (
+            ""
+          )}
         </div>
       </div>
     </div>

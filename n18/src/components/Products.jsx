@@ -4,7 +4,6 @@ import { ToPersianNumber } from "topersiannumber";
 import P from "../data.json";
 import { useGlobalContext } from "./Context";
 
-
 // todo : fix the bug of clicking twice for sorting to take effect
 const LimitedParagraph = ({ text, maxLength = 100 }) => {
   const truncated =
@@ -26,16 +25,18 @@ const sort_based = (data, based_on, direction) => {
   }
 };
 
-const get_product_info = (product_id,data_set) => {
+const get_product_info = (product_id, data_set) => {
   return data_set.filter((d) => d.id === product_id)[0];
-}
-
+};
 
 function Products() {
   const handle_data = useGlobalContext();
 
-  const [data, setData] = useState(P.products);
+  useEffect(() => {
+    console.log(handle_data.cart_items);
+  }, [handle_data.cart_items]);
   
+  const [data, setData] = useState(P.products);
   const [sort_option, setSortOption] = useState({
     option: "price",
     direction: true,
@@ -64,9 +65,17 @@ function Products() {
 
   const handle_purchase = (e) => {
     const { productId } = e.target.dataset;
-    handle_data.handle_cart_items(get_product_info, "add");    
+
+    const res = handle_data.handle_cart_items(
+      get_product_info(productId, data),
+      "add",
+    );
+
+    if (res) {
+      // need to update data
+      console.log(handle_data.cart_items);
+    }
   };
-  
 
   return (
     <div className="flex flex-col flex-wrap w-full gap-4">

@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext,useState } from "react";
 
 const AppContext = React.createContext();
 
@@ -7,11 +7,12 @@ const AppProvider = ({ children }) => {
 
   const handle_cart_items = (product, operation) => {
     if (operation === "add") {
-      setCartItems([...cart_items, product]);
+      setCartItems((prev_items) => [...prev_items, product]);
+      return true;
     }
+    return false;
   };
-  
-  console.log(cart_items);
+
   return (
     <AppContext.Provider value={{ cart_items, handle_cart_items }}>
       {children}
