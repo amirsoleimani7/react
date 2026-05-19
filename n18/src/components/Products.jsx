@@ -25,7 +25,6 @@ const sort_based = (data, based_on, direction) => {
   }
 };
 
-
 const get_product_info = (product_id,data_set) => {
   return data_set.filter((d) => d.id === product_id)[0];
 }
@@ -62,8 +61,7 @@ function Products() {
 
   const handle_purchase = (e) => {
     const { productId } = e.target.dataset;
-    get_product_info(productId,data);
-    
+    data.handle_cart_items(get_product_info, "add");    
   };
   
 

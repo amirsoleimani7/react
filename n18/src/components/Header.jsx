@@ -9,10 +9,13 @@ import { useGlobalContext } from "./Context.jsx";
 
 // router stuff
 import { Link } from "react-router-dom";
+import { ToPersianNumber } from "topersiannumber";
 
 function Header() {
-
+  
   const data = useGlobalContext();
+  
+
 
   return (
     <div className="flex justify-between border-b border-[#d0d0d0] w-full h-[80px] py-4 px-[7%] max-2xl:px-2">
@@ -44,7 +47,7 @@ function Header() {
           <MdLogin />
           <p className="text-xs">ورود | ثبت‌نام</p>
         </button>
-        <div>
+        <div className="relative">
           <div>
             <Link
               to={"/cart"}
@@ -53,7 +56,11 @@ function Header() {
               <FiShoppingCart />
             </Link>
           </div>
-          <div></div>
+          <div className="absolute bg-red-600 -bottom-2 right-1 text-white w-4 flex justify-center items-center scale-75 rounded-md">              
+            {
+              ToPersianNumber(data.cart_items.length)
+            }
+          </div>
         </div>
       </div>
     </div>
