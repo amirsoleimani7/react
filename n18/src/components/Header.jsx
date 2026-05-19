@@ -11,10 +11,8 @@ import { useGlobalContext } from "./Context.jsx";
 import { Link } from "react-router-dom";
 import { ToPersianNumber } from "topersiannumber";
 
-function Header() {
-  
+function Header() {  
   const data = useGlobalContext();
-  
 
 
   return (
@@ -56,11 +54,13 @@ function Header() {
               <FiShoppingCart />
             </Link>
           </div>
-          <div className="absolute bg-red-600 -bottom-2 right-1 text-white w-4 flex justify-center items-center scale-75 rounded-md">              
+         {
+         data.cart_items.length > 1 ? <div className="absolute bg-red-600 -bottom-2 right-1 text-white w-4 flex justify-center items-center scale-75 rounded-md">              
             {
               ToPersianNumber(data.cart_items.length)
             }
-          </div>
+          </div> : ""
+          }
         </div>
       </div>
     </div>

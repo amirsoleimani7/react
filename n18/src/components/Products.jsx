@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { FaStar, FaSortAmountDown, FaSortAmountUp } from "react-icons/fa";
 import { ToPersianNumber } from "topersiannumber";
 import P from "../data.json";
+import { useGlobalContext } from "./Context";
 
 
 // todo : fix the bug of clicking twice for sorting to take effect
@@ -31,8 +32,10 @@ const get_product_info = (product_id,data_set) => {
 
 
 function Products() {
-  const [data, setData] = useState(P.products);
+  const handle_data = useGlobalContext();
 
+  const [data, setData] = useState(P.products);
+  
   const [sort_option, setSortOption] = useState({
     option: "price",
     direction: true,
@@ -61,7 +64,7 @@ function Products() {
 
   const handle_purchase = (e) => {
     const { productId } = e.target.dataset;
-    data.handle_cart_items(get_product_info, "add");    
+    handle_data.handle_cart_items(get_product_info, "add");    
   };
   
 
