@@ -32,7 +32,7 @@ function Header() {
           <p className="text-xs">ورود | ثبت‌نام</p>
         </button>
         <div className="border-l  border-gray-300 h-[60%]"></div>
-        <Cart />
+        <Cart number_of_items={25}/>
       </div>
     </div>
   );

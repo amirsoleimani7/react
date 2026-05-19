@@ -122,7 +122,7 @@ function Products() {
                 });
               }}
             >
-              ارزان‌ترین
+              گرانترین
             </button>
             <button
               style={{
