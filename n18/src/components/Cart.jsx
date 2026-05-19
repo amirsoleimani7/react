@@ -8,6 +8,7 @@ function Cart() {
         <>
             <button className="w-[40px] h-full flex justify-center items-center">
                 <FiShoppingCart/>                
+                
             </button>
         </>
     )

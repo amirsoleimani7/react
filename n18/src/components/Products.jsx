@@ -42,6 +42,10 @@ function Products() {
     setData(new_list);
   }, [sort_option]);
 
+  useEffect(() => {
+    setData(P.products);
+  }, [P.products]);
+
   const handle_reverse_sort = () => {
     setSortOption({
       ...sort_option,
@@ -132,7 +136,7 @@ function Products() {
         {sort_based(data, sort_option, true).map((p, index) => {
           return (
             <div
-              className="flex gap-4 flex-col border-l border-b p-2 transition-all duration-100 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.20)]"
+              className="flex gap-4 flex-col border-l border-b p-2 transition-all duration-100 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.20)] cursor-pointer"
               key={p.id}
             >
               <img
@@ -159,7 +163,9 @@ function Products() {
                     className="w-[15px] object-fit aspect-square"
                   />
                 </div>
-                <button className="bg-red-500  w-[50px] h-[30px] rounded-lg  duration:100 transition-all ease-in-out hover:cursor-pointer active:translate-y-[1px] active:scale-[1.02]">خرید</button>
+                <button className="bg-red-500  w-[50px] h-[30px] rounded-lg  duration:100 transition-all ease-in-out hover:cursor-pointer active:translate-y-[1px] active:scale-[1.02]">
+                  خرید
+                </button>
               </div>
             </div>
           );
