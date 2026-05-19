@@ -2,6 +2,7 @@ import React, { use, useEffect, useState } from "react";
 import { FaStar, FaSortAmountDown, FaSortAmountUp } from "react-icons/fa";
 import { ToPersianNumber } from "topersiannumber";
 import P from "../data.json";
+import { data } from "react-router-dom";
 
 // todo : fix the bug of clicking twice for sorting to take effect
 const LimitedParagraph = ({ text, maxLength = 100 }) => {
@@ -24,8 +25,15 @@ const sort_based = (data, based_on, direction) => {
   }
 };
 
+
+const get_product_info = (product_id,data_set) => {
+  return data_set.filter((d) => d.id === product_id)[0];
+}
+
+
 function Products() {
   const [data, setData] = useState(P.products);
+  const [cart_items, setCartItems] = useState([]);
 
   const [sort_option, setSortOption] = useState({
     option: "price",
@@ -52,6 +60,17 @@ function Products() {
       direction: !sort_option.direction,
     });
   };
+
+  console.log(cart_items)
+
+  const handle_purchase = (e) => {
+    const { productId } = e.target.dataset;
+    get_product_info(productId,data);
+    setCartItems([
+      ...cart_items,
+      get_product_info(productId,data)])
+  };
+
 
   return (
     <div className="flex flex-col flex-wrap w-full gap-4">
@@ -175,7 +194,11 @@ function Products() {
                     className="w-[15px] object-fit aspect-square"
                   />
                 </div>
-                <button className="bg-red-500  w-[50px] h-[30px] rounded-lg  duration:100 transition-all ease-in-out hover:cursor-pointer active:translate-y-[1px] active:scale-[1.02]">
+                <button
+                  className="bg-red-500  w-[50px] h-[30px] rounded-lg  duration:100 transition-all ease-in-out hover:cursor-pointer active:translate-y-[1px] active:scale-[1.02]"
+                  data-product-id={p.id}
+                  onClick={handle_purchase}
+                >
                   خرید
                 </button>
               </div>

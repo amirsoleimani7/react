@@ -6,7 +6,9 @@ import { FaSearch, FaRegBell } from "react-icons/fa";
 import { FiShoppingCart } from "react-icons/fi";
 import { MdLogin } from "react-icons/md";
 
-import { Link, Links } from "react-router-dom";
+// router stuff
+import { Link } from "react-router-dom";
+
 
 function Header() {
   return (
