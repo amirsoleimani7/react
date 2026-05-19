@@ -4,7 +4,11 @@ import { ToPersianNumber } from "topersiannumber";
 import P from "../data.json";
 import { useGlobalContext } from "./Context";
 
-// todo : fix the bug of clicking twice for sorting to take effect
+
+// TODO : fix boredr-left on the last elemts
+// TODO : fix the bug of clicking twice for sorting to take effect (FIXED)
+
+
 const LimitedParagraph = ({ text, maxLength = 100 }) => {
   const truncated =
     text.length > maxLength ? text.slice(0, maxLength) + "..." : text;
@@ -35,6 +39,7 @@ function Products() {
   useEffect(() => {
     console.log(handle_data.cart_items);
   }, [handle_data.cart_items]);
+  
   
   const [data, setData] = useState(P.products);
   const [sort_option, setSortOption] = useState({
