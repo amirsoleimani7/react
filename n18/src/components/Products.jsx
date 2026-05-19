@@ -4,7 +4,6 @@ import { ToPersianNumber } from "topersiannumber";
 import P from "../data.json";
 
 // todo : fix the bug of clicking twice for sorting to take effect
-
 const LimitedParagraph = ({ text, maxLength = 100 }) => {
   const truncated =
     text.length > maxLength ? text.slice(0, maxLength) + "..." : text;
@@ -34,11 +33,6 @@ function Products() {
   });
 
   useEffect(() => {
-    // setData(sort_based(P.products, sort_option.option, sort_option.direction));
-    console.log(
-      `sort option is : ${sort_option.option},${sort_option.direction}`,
-    );
-
     const new_list = sort_based(
       P.products,
       sort_option.option,
@@ -74,6 +68,9 @@ function Products() {
           <p className="font-semibold text-[12px]">مرتب سازی:</p>
           <div className="flex gap-2 items-center *:text-gray-600 text-[12px] *:duration-200 *:ease-in-out *:tranistion-color">
             <button
+              style={{
+                color: `${sort_option.option === "rating" ? "red" : ""}`,
+              }}
               onClick={() => {
                 setSortOption({
                   option: "rating",
@@ -81,10 +78,13 @@ function Products() {
                 });
               }}
             >
-              امتیاز
+              <p>امتیاز</p>
             </button>
             <button>مرتبط‌ترین</button>
             <button
+              style={{
+                color: `${sort_option.option === "qty" ? "red" : ""}`,
+              }}
               onClick={() => {
                 setSortOption({
                   option: "qty",
@@ -96,6 +96,9 @@ function Products() {
             </button>
             <button>جدید‌ترین</button>
             <button
+              style={{
+                color: `${sort_option.option === "price" && sort_option.direction === false ? "red" : ""}`,
+              }}
               onClick={() => {
                 setSortOption({
                   option: "price",
@@ -106,6 +109,9 @@ function Products() {
               ارزان‌ترین
             </button>
             <button
+              style={{
+                color: `${sort_option.option === "price" && sort_option.direction === true ? "red" : ""}`,
+              }}
               onClick={() => {
                 setSortOption({
                   option: "price",
@@ -126,7 +132,7 @@ function Products() {
         {sort_based(data, sort_option, true).map((p, index) => {
           return (
             <div
-              className="flex gap-4 flex-col border-l border-b p-2 transition-all duration-100 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.25)] hover:cursor-pointer"
+              className="flex gap-4 flex-col border-l border-b p-2 transition-all duration-100 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.20)] hover:cursor-pointer"
               key={p.id}
             >
               <img
