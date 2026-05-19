@@ -22,7 +22,7 @@ function Header() {
           </div>
         </div>
       </div>
-
+      
       <div className="items-center flex gap-2 *:cursor-pointer">
         <button className="h-full w-[40px] flex items-center justify-center rounded-l">
           <FaRegBell />

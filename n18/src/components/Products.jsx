@@ -132,7 +132,7 @@ function Products() {
         {sort_based(data, sort_option, true).map((p, index) => {
           return (
             <div
-              className="flex gap-4 flex-col border-l border-b p-2 transition-all duration-100 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.20)] hover:cursor-pointer"
+              className="flex gap-4 flex-col border-l border-b p-2 transition-all duration-100 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.20)]"
               key={p.id}
             >
               <img
@@ -150,13 +150,16 @@ function Products() {
                   {ToPersianNumber(p.rating)}
                 </p>
               </div>
-              <div className="text-end text-[12px] flex justify-end gap-1">
-                <p>{ToPersianNumber(p.price)}</p>
-                <img
-                  src="images/toman.jpeg"
-                  alt="not found!"
-                  className="w-[15px] object-fit aspect-square"
-                />
+              <div className="text-end text-[12px] flex justify-between gap-1">
+                <div className="flex gap-1 items-center">
+                  <p>{ToPersianNumber(p.price)}</p>
+                  <img
+                    src="images/toman.jpeg"
+                    alt="not found!"
+                    className="w-[15px] object-fit aspect-square"
+                  />
+                </div>
+                <button className="bg-red-500  w-[50px] h-[30px] rounded-lg  duration:100 transition-all ease-in-out hover:cursor-pointer active:translate-y-[1px] active:scale-[1.02]">خرید</button>
               </div>
             </div>
           );
