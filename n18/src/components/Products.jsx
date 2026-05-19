@@ -1,5 +1,5 @@
 import React, { use, useEffect, useState } from "react";
-import { FaStar, FaSortAmountDown } from "react-icons/fa";
+import { FaStar, FaSortAmountDown, FaSortAmountUp } from "react-icons/fa";
 import { ToPersianNumber } from "topersiannumber";
 import P from "../data.json";
 
@@ -46,14 +46,31 @@ function Products() {
     );
 
     setData(new_list);
-    
   }, [sort_option]);
+
+  const handle_reverse_sort = () => {
+    setSortOption({
+      ...sort_option,
+      direction: !sort_option.direction,
+    });
+  };
 
   return (
     <div className="flex flex-col flex-wrap w-full gap-4">
       <div className="flex justify-between mt-4">
         <div className="flex gap-2 items-center">
-          <FaSortAmountDown />
+          {!sort_option.direction ? (
+            <FaSortAmountDown
+              className="hover:cursor-pointer"
+              onClick={handle_reverse_sort}
+            />
+          ) : (
+            <FaSortAmountUp
+              className="hover:cursor-pointer"
+              onClick={handle_reverse_sort}
+            />
+          )}
+
           <p className="font-semibold text-[12px]">مرتب سازی:</p>
           <div className="flex gap-2 items-center *:text-gray-600 text-[12px] *:duration-200 *:ease-in-out *:tranistion-color">
             <button
