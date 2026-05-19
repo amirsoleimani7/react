@@ -14,9 +14,7 @@ function Filter() {
           حذف فیلترها
         </button>
       </div>
-      <div>
-        
-      </div>
+ 
     </div>
   );
 }

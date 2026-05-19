@@ -1,4 +1,4 @@
-import React, { use, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FaStar, FaSortAmountDown, FaSortAmountUp } from "react-icons/fa";
 import { ToPersianNumber } from "topersiannumber";
 import P from "../data.json";
@@ -33,7 +33,6 @@ const get_product_info = (product_id,data_set) => {
 
 function Products() {
   const [data, setData] = useState(P.products);
-  const [cart_items, setCartItems] = useState([]);
 
   const [sort_option, setSortOption] = useState({
     option: "price",
@@ -70,7 +69,7 @@ function Products() {
       ...cart_items,
       get_product_info(productId,data)])
   };
-
+  
 
   return (
     <div className="flex flex-col flex-wrap w-full gap-4">

@@ -5,15 +5,21 @@ import Cart from "./Cart";
 import { FaSearch, FaRegBell } from "react-icons/fa";
 import { FiShoppingCart } from "react-icons/fi";
 import { MdLogin } from "react-icons/md";
+import { useGlobalContext } from "./context";
 
 // router stuff
 import { Link } from "react-router-dom";
 
-
 function Header() {
+  const data = useGlobalContext();
+  
+  
   return (
     <div className="flex justify-between border-b border-[#d0d0d0] w-full h-[80px] py-4 px-[7%] max-2xl:px-2">
-      <Link to={"/"} className="w-[170px] ml-2 flex items-center justify-center">
+      <Link
+        to={"/"}
+        className="w-[170px] ml-2 flex items-center justify-center"
+      >
         <img src="images/header-pic.svg" alt="" className="object-cover" />
       </Link>
       <div className="flex w-[70%] gap-4 max-md:hidden">
@@ -38,12 +44,17 @@ function Header() {
           <MdLogin />
           <p className="text-xs">ورود | ثبت‌نام</p>
         </button>
-        <Link
-          to={"/cart"}
-          className="h-full w-[40px] flex items-center justify-center rounded-l"
-        >
-          <FiShoppingCart />
-        </Link>
+        <div>
+          <div>
+            <Link
+              to={"/cart"}
+              className="h-full w-[40px] flex items-center justify-center rounded-l"
+            >
+              <FiShoppingCart />
+            </Link>
+          </div>
+          <div></div>
+        </div>
       </div>
     </div>
   );
