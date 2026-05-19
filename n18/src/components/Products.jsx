@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { FaStar, FaSortAmountDown, FaSortAmountUp } from "react-icons/fa";
 import { ToPersianNumber } from "topersiannumber";
 import P from "../data.json";
-import { data } from "react-router-dom";
+
 
 // todo : fix the bug of clicking twice for sorting to take effect
 const LimitedParagraph = ({ text, maxLength = 100 }) => {
@@ -60,14 +60,10 @@ function Products() {
     });
   };
 
-  console.log(cart_items)
-
   const handle_purchase = (e) => {
     const { productId } = e.target.dataset;
     get_product_info(productId,data);
-    setCartItems([
-      ...cart_items,
-      get_product_info(productId,data)])
+    
   };
   
 

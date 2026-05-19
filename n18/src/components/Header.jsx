@@ -5,15 +5,15 @@ import Cart from "./Cart";
 import { FaSearch, FaRegBell } from "react-icons/fa";
 import { FiShoppingCart } from "react-icons/fi";
 import { MdLogin } from "react-icons/md";
-import { useGlobalContext } from "./context";
+import { useGlobalContext } from "./Context.jsx";
 
 // router stuff
 import { Link } from "react-router-dom";
 
 function Header() {
+
   const data = useGlobalContext();
-  
-  
+
   return (
     <div className="flex justify-between border-b border-[#d0d0d0] w-full h-[80px] py-4 px-[7%] max-2xl:px-2">
       <Link
