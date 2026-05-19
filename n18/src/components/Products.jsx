@@ -1,8 +1,9 @@
 import React, { use, useEffect, useState } from "react";
 import { FaStar, FaSortAmountDown } from "react-icons/fa";
 import { ToPersianNumber } from "topersiannumber";
-
 import P from "../data.json";
+
+// todo : fix the bug of clicking twice for sorting to take effect
 
 const LimitedParagraph = ({ text, maxLength = 100 }) => {
   const truncated =
@@ -12,29 +13,41 @@ const LimitedParagraph = ({ text, maxLength = 100 }) => {
 };
 
 const get_num_product = (data) => {
-  // first get the list of qtys
   const num = data.map((d) => d.qty);
   return num.reduce((a, b) => a + b, 0);
 };
 
 const sort_based = (data, based_on, direction) => {
   if (direction) {
-    return data.sort((a, b) => a[based_on] - b[based_on]);
+    return [...data].sort((a, b) => a[based_on] - b[based_on]);
   } else {
-    return data.sort((a, b) => b[based_on] - a[based_on]);
+    return [...data].sort((a, b) => b[based_on] - a[based_on]);
   }
 };
 
 function Products() {
   const [data, setData] = useState(P.products);
+
   const [sort_option, setSortOption] = useState({
     option: "price",
     direction: true,
   });
 
   useEffect(() => {
-    setData(sort_based(P.products, sort_option.option, sort_option.direction));
-  }, [P.products, sort_option]);
+    // setData(sort_based(P.products, sort_option.option, sort_option.direction));
+    console.log(
+      `sort option is : ${sort_option.option},${sort_option.direction}`,
+    );
+
+    const new_list = sort_based(
+      P.products,
+      sort_option.option,
+      sort_option.direction,
+    );
+
+    setData(new_list);
+    
+  }, [sort_option]);
 
   return (
     <div className="flex flex-col flex-wrap w-full gap-4">
@@ -42,10 +55,28 @@ function Products() {
         <div className="flex gap-2 items-center">
           <FaSortAmountDown />
           <p className="font-semibold text-[12px]">مرتب سازی:</p>
-          <div className="flex gap-2 items-center *:text-gray-600 text-[12px]">
-            <button>پرفروش‌ترین</button>
+          <div className="flex gap-2 items-center *:text-gray-600 text-[12px] *:duration-200 *:ease-in-out *:tranistion-color">
+            <button
+              onClick={() => {
+                setSortOption({
+                  option: "rating",
+                  direction: false,
+                });
+              }}
+            >
+              امتیاز
+            </button>
             <button>مرتبط‌ترین</button>
-            <button>پربازدید‌ترین</button>
+            <button
+              onClick={() => {
+                setSortOption({
+                  option: "qty",
+                  direction: false,
+                });
+              }}
+            >
+              تعداد
+            </button>
             <button>جدید‌ترین</button>
             <button
               onClick={() => {
