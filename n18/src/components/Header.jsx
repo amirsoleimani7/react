@@ -3,26 +3,31 @@ import Cart from "./Cart";
 
 // logos
 import { FaSearch, FaRegBell } from "react-icons/fa";
+import { FiShoppingCart } from "react-icons/fi";
 import { MdLogin } from "react-icons/md";
+
+import { Link, Links } from "react-router-dom";
 
 function Header() {
   return (
     <div className="flex justify-between border-b border-[#d0d0d0] w-full h-[80px] py-4 px-[7%] max-2xl:px-2">
-        <img src="images/header-pic.svg" className="w-[170px] ml-2" alt="" />
+      <Link to={"/"} className="w-[170px] ml-2 flex items-center justify-center">
+        <img src="images/header-pic.svg" alt="" className="object-cover" />
+      </Link>
       <div className="flex w-[70%] gap-4 max-md:hidden">
-        <div className= " w-[50%] flex h-full items-center gap-2 border-2 px-4 text-gray-500 bg-[#f0f0f1] focus-within:h-[400px] transition-all ease-in-out duration-75 focus-within:translate-y-[-5px] rounded-3xl">
+        <div className=" w-[50%] flex h-full items-center gap-2 border-2 px-4 text-gray-500 bg-[#f0f0f1] focus-within:h-[400px] transition-all ease-in-out duration-75 focus-within:translate-y-[-5px] rounded-3xl">
           <div className="flex items-center self-start w-full rounded-3xl  px-2 focus-within:bg-white p-2 focus-within:mt-4 duration-300 tranistion-all ease-in-out">
-              <FaSearch  className=""/>
-                <input
-                  name="search-field"
-                  type="text"
-                  className="focus:outline-none w-full bg-transparent mr-2 py-auto"
-                  placeholder="جستجو"
-                />
+            <FaSearch className="" />
+            <input
+              name="search-field"
+              type="text"
+              className="focus:outline-none w-full bg-transparent mr-2 py-auto"
+              placeholder="جستجو"
+            />
           </div>
         </div>
       </div>
-      
+
       <div className="items-center flex gap-2 *:cursor-pointer">
         <button className="h-full w-[40px] flex items-center justify-center rounded-l">
           <FaRegBell />
@@ -31,8 +36,12 @@ function Header() {
           <MdLogin />
           <p className="text-xs">ورود | ثبت‌نام</p>
         </button>
-        <div className="border-l  border-gray-300 h-[60%]"></div>
-        {/* <Cart number_of_items={25}/> */}
+        <Link
+          to={"/cart"}
+          className="h-full w-[40px] flex items-center justify-center rounded-l"
+        >
+          <FiShoppingCart />
+        </Link>
       </div>
     </div>
   );
