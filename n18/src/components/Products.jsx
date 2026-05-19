@@ -84,7 +84,6 @@ function Products() {
             >
               <p>امتیاز</p>
             </button>
-            <button>مرتبط‌ترین</button>
             <button
               style={{
                 color: `${sort_option.option === "qty" ? "red" : ""}`,
@@ -98,7 +97,20 @@ function Products() {
             >
               تعداد
             </button>
-            <button>جدید‌ترین</button>
+            <button
+              style={{
+                color: `${sort_option.option === "year" ? "red" : ""}`,
+              }}
+              onClick={() => {
+                setSortOption({
+                  option: "year",
+                  direction: false,
+                });
+              }}
+            >
+              جدید‌ترین
+            </button>
+
             <button
               style={{
                 color: `${sort_option.option === "price" && sort_option.direction === false ? "red" : ""}`,
