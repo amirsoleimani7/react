@@ -51,7 +51,7 @@ function Header() {
             </Link>
           </div>
           {data.cart_items.length ? (
-            <div className="absolute bg-red-600 -bottom-2 right-1 text-white w-4 flex justify-center items-center scale-75 rounded-md">
+            <div className="absolute bg-red-600 -bottom-2 right-1 text-white w-4 flex justify-center items-center scale-75 rounded-md pointer-events-none">
               {ToPersianNumber(data.cart_items.length)}
             </div>
           ) : (

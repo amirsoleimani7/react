@@ -60,7 +60,7 @@ function Cart({ number_of_items }) {
                   />
                 </div>
                 <div className="flex flex-col gap-4">
-                  <p className="">{c.desc}</p>
+                  <p className="text-[15px]">{c.desc}</p>
                   <div className="flex flex-col text-gray-600 text-sm">
                     <div className="flex items-center gap-2">
                       <IoIosColorFilter />
