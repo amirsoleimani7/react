@@ -7,22 +7,23 @@ import { IoIosColorFilter } from "react-icons/io";
 import { LuShieldCheck } from "react-icons/lu";
 import { LiaIndustrySolid } from "react-icons/lia";
 import { BiTrash } from "react-icons/bi";
+import { GiConsoleController } from "react-icons/gi";
 
 function Cart({ number_of_items }) {
   const handle_cart = useGlobalContext();
   const [active, setActive] = useState("current");
+  console.log(handle_cart.cart_items);
 
   return (
     <>
       <div className="flex flex-col items-center justify-center mt-10">
         <div className="w-[70%] flex border-b h-[50px]">
           <button
-            className="flex items-center w-[120px] gap-1 rounded-md justify-center duration-75 transition-all ease-in-out" 
+            className="flex items-center w-[120px] gap-1 rounded-md justify-center duration-75 transition-all ease-in-out"
             style={{
-              borderBottom: `${active === "current" ? "4px solid red" : ""}`,              
-              color : `${active === "current" ? "red" : ""}`
+              borderBottom: `${active === "current" ? "4px solid red" : ""}`,
+              color: `${active === "current" ? "red" : ""}`,
             }}
-            
             onClick={() => {
               setActive("current");
             }}
@@ -36,7 +37,7 @@ function Cart({ number_of_items }) {
             className="flex items-center w-[120px] gap-1 rounded-md  justify-center duration-75 transition-all ease-in-out"
             style={{
               borderBottom: `${active === "next" ? "4px solid red" : ""}`,
-              color : `${active === "next" ? "red" : ""}`,
+              color: `${active === "next" ? "red" : ""}`,
             }}
             onClick={() => {
               setActive("next");
@@ -45,10 +46,12 @@ function Cart({ number_of_items }) {
             خرید بعدی
           </button>
         </div>
-        <div className="w-[70%] mt-10" 
-        style={{
-          display :`${active === "current" ? "block" : "none"}`
-        }}>
+        <div
+          className="w-[70%] mt-10"
+          style={{
+            display: `${active === "current" ? "block" : "none"}`,
+          }}
+        >
           {handle_cart.cart_items.map((c, index) => {
             return (
               <div className="w-full grid grid-rows-[4fr_1fr] grid-cols-[1fr_9fr] p-2 border-b gap-4 mb-10">
@@ -88,10 +91,10 @@ function Cart({ number_of_items }) {
                     <button>
                       <FiPlus />
                     </button>
-                    {c.qty}
-                    {c.qty === 1 ? (
+                    {ToPersianNumber(c.amount)}
+                    {c.amount === 1 ? (
                       <button>
-                        < BiTrash/>
+                        <BiTrash />
                       </button>
                     ) : (
                       <button>

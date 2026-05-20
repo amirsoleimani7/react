@@ -4,11 +4,9 @@ import { ToPersianNumber } from "topersiannumber";
 import P from "../data.json";
 import { useGlobalContext } from "./Context";
 
-
 // TODO : fix boredr-left on the last elements
 // TODO : fix if something duplicate add the amount
 // TODO : fix the bug of clicking twice for sorting to take effect (FIXED)
-
 
 const LimitedParagraph = ({ text, maxLength = 100 }) => {
   const truncated =
@@ -40,8 +38,7 @@ function Products() {
   useEffect(() => {
     console.log(handle_data.cart_items);
   }, [handle_data.cart_items]);
-  
-  
+
   const [data, setData] = useState(P.products);
   const [sort_option, setSortOption] = useState({
     option: "price",
@@ -72,10 +69,35 @@ function Products() {
   const handle_purchase = (e) => {
     const { productId } = e.target.dataset;
 
+    const {
+      id,
+      title,
+      image,
+      price,
+      year,
+      availableBrand,
+      desc,
+      guaranteeMonths,
+      color,
+    } = get_product_info(productId, data);
+
+    const query_data = {
+      id,
+      title,
+      image,
+      price,
+      year,
+      availableBrand,
+      desc,
+      guaranteeMonths,
+      color,
+    };
+    
+
     const res = handle_data.handle_cart_items(
-      get_product_info(productId, data),
-      "add",
-    );
+        get_product_info(query_data.id, data),
+        "add",
+      );
 
     if (res) {
       // need to update data
