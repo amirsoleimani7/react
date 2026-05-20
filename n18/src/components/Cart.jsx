@@ -3,6 +3,10 @@ import { FiShoppingCart } from "react-icons/fi";
 import { ToPersianNumber } from "topersiannumber";
 import { useGlobalContext } from "./Context";
 import { FiPlus, FiMinus } from "react-icons/fi";
+import { IoIosColorFilter } from "react-icons/io";
+import { LuShieldCheck } from "react-icons/lu";
+import { LiaIndustrySolid } from "react-icons/lia";
+import { BiTrash } from "react-icons/bi";
 
 function Cart({ number_of_items }) {
   const handle_cart = useGlobalContext();
@@ -13,16 +17,18 @@ function Cart({ number_of_items }) {
       <div className="flex flex-col items-center justify-center mt-10">
         <div className="w-[70%] flex border-b h-[50px]">
           <button
-            className="flex items-center w-[120px] gap-1 rounded-md justify-center duration-75 transition-all ease-in-out"
+            className="flex items-center w-[120px] gap-1 rounded-md justify-center duration-75 transition-all ease-in-out" 
             style={{
-              borderBottom: `${active === "current" ? "4px solid red" : ""}`,
+              borderBottom: `${active === "current" ? "4px solid red" : ""}`,              
+              color : `${active === "current" ? "red" : ""}`
             }}
+            
             onClick={() => {
               setActive("current");
             }}
           >
             سبد خرید{" "}
-            <p className="w-[30px] aspect-square flex justify-center items-center rounded-lg bg-red-500 text-sm scale-75">
+            <p className="w-[30px] aspect-square flex justify-center items-center rounded-lg bg-red-500 text-sm scale-75 text-white">
               {ToPersianNumber(handle_cart.cart_items.length)}
             </p>
           </button>
@@ -30,6 +36,7 @@ function Cart({ number_of_items }) {
             className="flex items-center w-[120px] gap-1 rounded-md  justify-center duration-75 transition-all ease-in-out"
             style={{
               borderBottom: `${active === "next" ? "4px solid red" : ""}`,
+              color : `${active === "next" ? "red" : ""}`,
             }}
             onClick={() => {
               setActive("next");
@@ -49,8 +56,29 @@ function Cart({ number_of_items }) {
                     className="w-[100px] aspect-square object-cover"
                   />
                 </div>
-                <div className="">
-                  <p className="w-[70%]">{c.desc}</p>
+                <div className="flex flex-col gap-4">
+                  <p className="">{c.desc}</p>
+                  <div className="flex flex-col text-gray-600 text-sm">
+                    <div className="flex items-center gap-2">
+                      <IoIosColorFilter />
+                      <div>
+                        <p> رنگ {c.color[0]}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <LuShieldCheck />
+                      <div>
+                        <p> گارانتی {ToPersianNumber(c.guaranteeMonths)}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <LiaIndustrySolid />
+                      <div>
+                        <p>دیجی کالا</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <div className="bg-white flex justify-center items-center text-red-500">
                   <div className="border rounded-lg w-[90%] h-[40px] flex justify-around items-center">
@@ -58,9 +86,15 @@ function Cart({ number_of_items }) {
                       <FiPlus />
                     </button>
                     {c.qty}
-                    <button>
-                      <FiMinus />
-                    </button>
+                    {c.qty === 1 ? (
+                      <button>
+                        < BiTrash/>
+                      </button>
+                    ) : (
+                      <button>
+                        <FiMinus />
+                      </button>
+                    )}
                   </div>
                 </div>
                 <div className="flex items-center gap-1 font-bold">
