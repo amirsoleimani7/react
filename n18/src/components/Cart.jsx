@@ -45,7 +45,10 @@ function Cart({ number_of_items }) {
             خرید بعدی
           </button>
         </div>
-        <div className="w-[70%] mt-10 ">
+        <div className="w-[70%] mt-10" 
+        style={{
+          display :`${active === "current" ? "block" : "none"}`
+        }}>
           {handle_cart.cart_items.map((c, index) => {
             return (
               <div className="w-full grid grid-rows-[4fr_1fr] grid-cols-[1fr_9fr] p-2 border-b gap-4 mb-10">
