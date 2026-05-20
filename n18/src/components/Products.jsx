@@ -5,7 +5,8 @@ import P from "../data.json";
 import { useGlobalContext } from "./Context";
 
 
-// TODO : fix boredr-left on the last elemts
+// TODO : fix boredr-left on the last elements
+// TODO : fix if something duplicate add the amount
 // TODO : fix the bug of clicking twice for sorting to take effect (FIXED)
 
 

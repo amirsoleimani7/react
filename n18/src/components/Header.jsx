@@ -1,6 +1,3 @@
-import React, { useEffect, useState } from "react";
-import Cart from "./Cart";
-
 // logos
 import { FaSearch, FaRegBell } from "react-icons/fa";
 import { FiShoppingCart } from "react-icons/fi";
