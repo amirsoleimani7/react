@@ -12,7 +12,7 @@ const AppProvider = ({ children }) => {
     }
 
     if (operation === "add") {
-      const find_item = cart_items.find((c) => (c.id === product.id));
+      const find_item = cart_items.find((c) => c.id === product.id);
       if (find_item !== undefined) {
         setCartItems(
           cart_items.map((c) =>
@@ -22,6 +22,22 @@ const AppProvider = ({ children }) => {
       } else {
         setCartItems((prev_items) => [...prev_items, product]);
         return true;
+      }
+    }
+    if (operation == "remove") {
+      const current_amount = cart_items.find((c) => c.id === product.id).amount;
+      if (current_amount >= 1) {
+        setCartItems(
+          cart_items.map((c) =>
+            c.id === product.id && c.amount >= 2
+              ? { ...c, amount: c.amount - 1 }
+              : { c },
+          ),
+        );
+      }
+      if (current_amount === 1) {
+        const new_list = cart_items.filter((item) => item.id !== product.id);
+        setCartItems(new_list);
       }
     }
   };

@@ -28,7 +28,7 @@ const sort_based = (data, based_on, direction) => {
   }
 };
 
-const get_product_info = (product_id, data_set) => {
+export const get_product_info = (product_id, data_set) => {
   return data_set.filter((d) => d.id === product_id)[0];
 };
 
@@ -40,6 +40,7 @@ function Products() {
   }, [handle_data.cart_items]);
 
   const [data, setData] = useState(P.products);
+ 
   const [sort_option, setSortOption] = useState({
     option: "price",
     direction: true,
@@ -244,3 +245,4 @@ function Products() {
 }
 
 export default Products;
+

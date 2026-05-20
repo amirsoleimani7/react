@@ -8,10 +8,29 @@ import { LuShieldCheck } from "react-icons/lu";
 import { LiaIndustrySolid } from "react-icons/lia";
 import { BiTrash } from "react-icons/bi";
 import { GiConsoleController } from "react-icons/gi";
+import { get_product_info } from "./Products";
 
-function Cart({ number_of_items }) {
+function Cart() {
   const handle_cart = useGlobalContext();
   const [active, setActive] = useState("current");
+
+  function handle_add_remove(e) {
+    const { id, op } = e.currentTarget.dataset;
+    if (op === "add") {
+      const res = handle_cart.handle_cart_items(
+        get_product_info(id, handle_cart.cart_items),
+        "add",
+      );
+    }
+    if (op === "remove") {
+      const res = handle_cart.handle_cart_items(
+        get_product_info(id, handle_cart.cart_items),
+        "remove",
+      );
+    }
+        
+  }
+
   console.log(handle_cart.cart_items);
 
   return (
@@ -54,7 +73,7 @@ function Cart({ number_of_items }) {
         >
           {handle_cart.cart_items.map((c, index) => {
             return (
-              <div className="w-full grid grid-rows-[4fr_1fr] grid-cols-[1fr_9fr] p-2 border-b gap-4 mb-10">
+              <div className="w-full grid grid-rows-[4fr_1fr] grid-cols-[1fr_9fr] p-2 border-b gap-4 mb-10" key={c.id}>
                 <div className="flex justify-center items-start">
                   <img
                     src={c.image}
@@ -88,16 +107,28 @@ function Cart({ number_of_items }) {
                 </div>
                 <div className="bg-white flex justify-center items-center text-red-500">
                   <div className="border rounded-lg w-[90%] h-[40px] flex justify-around items-center">
-                    <button>
+                    <button
+                      data-id={c.id}
+                      data-op={"add"}
+                      onClick={handle_add_remove}
+                    >
                       <FiPlus />
                     </button>
                     {ToPersianNumber(c.amount)}
                     {c.amount === 1 ? (
-                      <button>
+                      <button
+                        data-id={c.id}
+                        data-op={"remove"}
+                        onClick={handle_add_remove}
+                      >
                         <BiTrash />
                       </button>
                     ) : (
-                      <button>
+                      <button
+                        data-id={c.id}
+                        data-op={"remove"}
+                        onClick={handle_add_remove}
+                      >
                         <FiMinus />
                       </button>
                     )}
