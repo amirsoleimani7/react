@@ -31,7 +31,7 @@ const AppProvider = ({ children }) => {
           cart_items.map((c) =>
             c.id === product.id && c.amount >= 2
               ? { ...c, amount: c.amount - 1 }
-              : { c },
+              : c,
           ),
         );
       }
