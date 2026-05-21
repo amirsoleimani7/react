@@ -6,6 +6,7 @@ const AppProvider = ({ children }) => {
   const [cart_items, setCartItems] = useState([]);
 
   const handle_cart_items = (product, operation) => {
+
     // handle the first product
     if (product.amount === undefined) {
       product["amount"] = 1;
@@ -24,7 +25,7 @@ const AppProvider = ({ children }) => {
         return true;
       }
     }
-    if (operation == "remove") {
+    if (operation === "remove") {
       const current_amount = cart_items.find((c) => c.id === product.id).amount;
       if (current_amount >= 1) {
         setCartItems(

@@ -1,5 +1,4 @@
-import React, { use, useState } from "react";
-import { FiShoppingCart } from "react-icons/fi";
+import React, { use, useEffect, useState } from "react";
 import { ToPersianNumber } from "topersiannumber";
 import { useGlobalContext } from "./Context";
 import { FiPlus, FiMinus } from "react-icons/fi";
@@ -7,29 +6,37 @@ import { IoIosColorFilter } from "react-icons/io";
 import { LuShieldCheck } from "react-icons/lu";
 import { LiaIndustrySolid } from "react-icons/lia";
 import { BiTrash } from "react-icons/bi";
-import { GiConsoleController } from "react-icons/gi";
 import { get_product_info } from "./Products";
 
 function Cart() {
   const handle_cart = useGlobalContext();
   const [active, setActive] = useState("current");
+  const [total_price, setTotalPrice] = useState(0);
 
   function handle_add_remove(e) {
     const { id, op } = e.currentTarget.dataset;
     if (op === "add") {
-      const res = handle_cart.handle_cart_items(
+      handle_cart.handle_cart_items(
         get_product_info(id, handle_cart.cart_items),
         "add",
       );
     }
     if (op === "remove") {
-      const res = handle_cart.handle_cart_items(
+      handle_cart.handle_cart_items(
         get_product_info(id, handle_cart.cart_items),
         "remove",
       );
     }
-        
   }
+
+  useEffect(() => {
+    let new_price = 0;
+    handle_cart.cart_items.map((c) => {
+      new_price += c.price * c.amount;
+    });
+
+    setTotalPrice(new_price);
+  }, [handle_cart.cart_items]);
 
   console.log(handle_cart.cart_items);
 
@@ -73,7 +80,10 @@ function Cart() {
         >
           {handle_cart.cart_items.map((c, index) => {
             return (
-              <div className="w-full grid grid-rows-[4fr_1fr] grid-cols-[1fr_9fr] p-2 border-b gap-4 mb-10" key={c.id}>
+              <div
+                className="w-full grid grid-rows-[4fr_1fr] grid-cols-[1fr_9fr] p-2 border-b gap-4 mb-10"
+                key={c.id}
+              >
                 <div className="flex justify-center items-start">
                   <img
                     src={c.image}
@@ -145,6 +155,24 @@ function Cart() {
               </div>
             );
           })}
+        </div>
+        <div className="w-[300px] h-[200px] flex flex-col border rounded-lg white px-4 py-3 text-gray-700">
+          <div className="flex justify-between text-sm">
+            <p>
+              قیمت کالاها ({ToPersianNumber(handle_cart.cart_items.length)})
+            </p>
+            <p className="flex items-center gap-1">
+              {ToPersianNumber(total_price)}
+              <img
+                src="/images/toman.jpeg"
+                alt=""
+                className="w-[15px] object-fit aspect-square"
+              />{" "}
+            </p>
+          </div>
+          <button className="w-full py-3  bg-red-500 text-white rounded-lg mt-auto">
+            تایید و تکمیل سفارش
+          </button>
         </div>
       </div>
     </>

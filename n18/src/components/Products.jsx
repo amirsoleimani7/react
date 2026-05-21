@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { FaStar, FaSortAmountDown, FaSortAmountUp } from "react-icons/fa";
 import { ToPersianNumber } from "topersiannumber";
-import P from "../data.json";
 import { useGlobalContext } from "./Context";
+import P from "../data.json";
 
 // TODO : fix boredr-left on the last elements
-// TODO : fix if something duplicate add the amount
+// TODO : fix if something duplicate add the amount (FIXED)
 // TODO : fix the bug of clicking twice for sorting to take effect (FIXED)
 
 const LimitedParagraph = ({ text, maxLength = 100 }) => {
@@ -40,7 +40,7 @@ function Products() {
   }, [handle_data.cart_items]);
 
   const [data, setData] = useState(P.products);
- 
+
   const [sort_option, setSortOption] = useState({
     option: "price",
     direction: true,
@@ -93,17 +93,11 @@ function Products() {
       guaranteeMonths,
       color,
     };
-    
 
-    const res = handle_data.handle_cart_items(
-        get_product_info(query_data.id, data),
-        "add",
-      );
-
-    if (res) {
-      // need to update data
-      console.log(handle_data.cart_items);
-    }
+    handle_data.handle_cart_items(
+      get_product_info(query_data.id, data),
+      "add",
+    );
   };
 
   return (
@@ -245,4 +239,3 @@ function Products() {
 }
 
 export default Products;
-
