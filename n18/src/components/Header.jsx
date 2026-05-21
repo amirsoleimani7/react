@@ -12,7 +12,7 @@ function Header() {
   const data = useGlobalContext();
 
   return (
-    <div className="flex justify-between border-b border-[#d0d0d0] w-full h-[80px] py-4 px-[7%] max-2xl:px-2">
+    <div className="bg-white flex justify-between border-b border-[#d0d0d0] w-full h-[80px] py-4 px-[7%] max-2xl:px-2 sticky top-0 z-10">
       <Link
         to={"/"}
         className="w-[170px] ml-2 flex items-center justify-center"

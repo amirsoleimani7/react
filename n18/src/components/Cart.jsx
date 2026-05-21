@@ -156,7 +156,7 @@ function Cart() {
               );
             })}
           </div>
-          <div className="w-[300px] h-[200px] flex flex-col border rounded-lg white px-4 py-3 text-gray-700 sticky top-10">
+          <div className="w-[300px] h-[200px] flex flex-col border rounded-lg white px-4 py-3 text-gray-700 sticky top-24">
             <div className="flex justify-between text-sm">
               <p>
                 قیمت کالاها ({ToPersianNumber(handle_cart.cart_items.length)})
